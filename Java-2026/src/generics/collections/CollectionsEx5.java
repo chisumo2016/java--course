@@ -3,6 +3,8 @@ package generics.collections;
 import java.util.*;
 
     /*
+        JAVA 17
+
          Iterator
          Iterator is used to iterate over the collection
          Collection is the parent interface of all collection classes it applies to all collection classes (values)

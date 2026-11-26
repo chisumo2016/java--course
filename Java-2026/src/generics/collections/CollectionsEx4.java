@@ -1,6 +1,7 @@
 package generics.collections;
 
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.TreeSet;
 
@@ -43,5 +44,22 @@ public class CollectionsEx4 {
         for(Integer value : set3){
           System.out.println(value);
         }
+
+        System.out.println();
+        System.out.println();
+        LinkedHashMap map = new LinkedHashMap<>();
+
+        map.put(1, "One");
+        map.put(2, "Two");
+        map.put(3, "Three");
+        map.put(4, "Four");
+        map.put(5, "Five");
+        map.put(6, "Six");
+        map.put(7, "Seven");
+        map.put(8, "Eight");
+        map.put(9, "Nine");
+        map.put(10, "Ten");
+
+        map.get(1);
     }
 }

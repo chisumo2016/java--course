@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.LinkedList;
 
 /**
+  Java 17
  *  Collections - Prebuilt Data Structures implementation (Java Library)
 
     I - Interfaces
@@ -44,6 +45,10 @@ public class CollectionsEx1 {
         list1.add(20);
 
         System.out.println(list1);
+        System.out.println();
+
+        System.out.println(list1.get(0));  //get the first element
+        System.out.println(list1.get(list1.size()-1));  //get the last element
         System.out.println();
 
         HashSet<Integer> set1 = new HashSet<>();
