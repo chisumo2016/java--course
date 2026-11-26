@@ -6,6 +6,8 @@
       <sourceFolder url="file://$MODULE_DIR$/DataStructure/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Java-2026/src" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/Java2026/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/project/script" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/project/src" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
