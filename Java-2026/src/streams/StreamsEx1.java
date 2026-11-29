@@ -1,5 +1,6 @@
 package streams;
 /*
+     Powerfull feature of Java 8
     Streams (flow of data
        Enable to define a pipeline of operations to process collection of elements / data .
        Consists of three main components:
