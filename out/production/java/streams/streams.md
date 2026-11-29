@@ -64,6 +64,7 @@
         -AnyMatch   Check if any element in a stream matches the given condition
         -Count  Count the number of elements in a stream
         -Sum      Get the sum of all elements in a stream after performing the operation
-    -Parellel Stream
-    -When to use Sequencial Stream and Parellel Stream ?
+    -Parellel Stream  very faster 
+    -When to use Sequencial Stream and Parellel Stream ? For large data /complex operations use Parellel Stream
 
+        codeSnippet.java

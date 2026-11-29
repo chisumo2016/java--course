@@ -67,3 +67,4 @@
     -Parellel Stream  very faster 
     -When to use Sequencial Stream and Parellel Stream ? For large data /complex operations use Parellel Stream
 
+        codeSnippet.java
