@@ -1,6 +1,6 @@
 package oops.staticKeyWord;
 
-import java.sql.SQLOutput;
+//import java.sql.SQLOutput;
 
 /*
     Static Keyword : Makes/modifies a VARIABLE or METHOD belongs to the class itself

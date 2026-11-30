@@ -9,13 +9,13 @@ abstract class A
 	
 }
 
-class B extends A
-{
-	 public void show()
-	 {
-		 System.out.println("in B show");
-	 }
-}
+//class B extends A
+//{
+//	 public void show()
+//	 {
+//		 System.out.println("in B show");
+//	 }
+//}
 
 
 
