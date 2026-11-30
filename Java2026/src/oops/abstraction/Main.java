@@ -1,7 +1,7 @@
 package oops.abstraction;
 /*
     PILLARS OF OOP
-    2: Abstraction: Hiding the implementation details and showing only the functionality to the user .Think i am teaching how to drive a car.
+    2: Abstraction.Abstraction: Hiding the implementation details and showing only the functionality to the user .Think i am teaching how to drive a car.
                    I can't open the bonet and teach how evertyhing works
                     Used to define abstract classes and methods .
                     Abstract classes CAN'T be instantiated directly .

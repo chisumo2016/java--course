@@ -10,7 +10,7 @@ import java.util.Scanner;
             Encapsulation → protect data
             Inheritance   → reuse behaviour
             Polymorphism  → vary behaviour
-            Abstraction   → hide complexity
+            Abstraction.Abstraction   → hide complexity
  */
 
 public class Main {

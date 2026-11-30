@@ -75,7 +75,7 @@
            2. Inheritance    -  DONE 
                 eg Overriding 
            3. Polymorphism
-           4. Abstraction   
+           4. Abstraction.Abstraction   
                 
                 cant instantiated
                 Concreate class (class that can be instantiated)
