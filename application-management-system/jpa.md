@@ -1,6 +1,8 @@
 # SPRING DATA JPA
+       https://www.youtube.com/watch?v=8J9BskeZrFY&t=19s
+       https://www.youtube.com/watch?v=V4Mz8oEhn7k  - Postman
      1 . Introduction and what is Spring Data JPA
-     2 . JPA Architecture and Entity Lifecyle
+     2 . JPA Architecture and Entity Lifecycle
      3 . Spring Data JPA Implementation
      4 . Spring Data  JPA Relationships
 
@@ -254,6 +256,266 @@
     @Query("SELECT a FROM Applicant a WHERE a.name LIKE %:status%")
       List<Applicant> findApplicantsByPartialName( String status); //Query Notation
 
+# SPRING DATA JPA RELATIONSHIPS 
+       . Relationship between entities
+       . Types of relationships
+            . One-to-One (one directional/unique mapping)
+            . One-to-Many
+            . Many-to-One
+            . Many-to-Many
+
+# RELATIONSHIPS BETWEEN ENTITIES 
+    - two entities are associated with each other through a relationship.
+
+         Applicant --------->Resume only upload one resume
+
+    Entity Relationship Diagram
+
+## 1 ONE TO ONE RELATIONSHIP
+      applicant                     resume
+            id long pk                 id    long pk 
+          name    string               content     string
+          email   string  -1-------1---applicantId long fk
+          phone   string
+          status  string
+
+      Will store an Id of applicant in Resume table
+
+       Rusume Enity
+            @OneToOne
+            @JoinColumn(name = "applicantId" , nullable = false)
+            private Applicant applicant;//fk
+
+     BY DIRECTIONAL MAPPING
+      IN Applicant Entity add private Resume resume;
+            @OneToOne(mappedBy = "applicant")
+            private Resume resume;
+
+      Error Message after running
+
+        persist the transient instance before flushing
+
+        Its because the id of resume isnt saved 
+                public Applicant saveApplicantCrud(Applicant applicant) {
+
+                   return applicantCrudRepository.save(applicant);
+                    //return null;
+                }
+
+       THIS WHERE THE CASCADING IS COMMING INTO PICTURE
+           1: You can save resume , the applicant will be saved automatically
+           2: BY USING CASCADING
+                @OneToOne(mappedBy = "applicant", cascade = CascadeType.ALL)
+                private Resume resume;
+            Resume will be added followed by applicant 
+
+      ERROR 
+            .PropertyValueException: not-null property references a null or transient value for entity
+            Under Resume model
+
+      Problem Here
+            .PropertyValueException: not-null property references a null or transient value for entity
+            Under Resume model
+            @OneToOne
+            @JoinColumn(name = "applicantId" , nullable = false)
+            private Applicant applicant;//fk
+
+      SOLUTION
+
+         public Applicant saveApplicantCrud(Applicant applicant) {
+        
+               return applicantCrudRepository.save(applicant);
+                //return null;
+            }
+
+            TO
+
+            public Applicant saveApplicantCrud(Applicant applicant) {
+                /**Resume will be added first because of cascade*/
+                Resume resume = new Resume();
+                if (resume != null){
+                    resume.setApplicant(applicant);
+                }
+                
+               return applicantCrudRepository.save(applicant);
+                //return null;
+            }
+
+      RUN OK BUT WE'RE GETTING INFINTE LOOP
+                    {
+	"email": "joes@example.com",
+	"id": 1,
+	"name": "Jan Joe",
+	"phone": "0790883838345",
+	"resume": {
+		"applicant": {
+			"email": "joes@example.com",
+			"id": 1,
+			"name": "Jan Joe",
+			"phone": "0790883838345",
+			"resume": {
+				"applicant": {
+					"email": "joes@example.com",
+					"id": 1,
+					"name": "Jan Joe",
+					"phone": "0790883838345",
+					"resume": {
+						"applicant": {}
+        THIS IS THE PROBLEM WE'RE FACING IT  .BECAUSE OF BY DIRECTIONAL MAPPING IN RUSUME MODEL
+        Add the @JsonIgnore annotation to the Applicant field in the Resume class to prevent infinite recursion.
+                @OneToOne
+                @JoinColumn(name = "applicantId" , nullable = false)
+                @JsonIgnore
+                private Applicant applicant;//fk
+
+        WORKS OK
+    
+    WHAT I HAVE LEARNED
+        1: CascadeType.ALL
+        2: ApplicantService
+             public Applicant saveApplicantCrud(Applicant applicant) {
+                /**Resume will be added first because of cascade*/
+                Resume resume = applicant.getResume();
+                if (resume != null){
+                            resume.setApplicant(applicant);
+                        }
+                
+                       return applicantCrudRepository.save(applicant);
+                        //return null;
+                    }
+        4: @JsonIgnore  in Resume class
+        5: @JsonIgnore  in Applicant class
+
+##  ONE TO MANY
+
+        applications
+        id   long pk
+        status  string
+        position  string    
+        applicantId  long fk
+           |*(Many)
+           |
+           |
+           |
+           |1(one)
+         applicants                     resume
+          id long pk                   id    long pk 
+          name    string               content     string
+          email   string  -1-------1---applicantId long fk
+          phone   string
+          status  string
+
+     Each Application 
+      Many appplications associate to one applicant
+
+        STEPS
+     - Create  Applications Class
+     - Create  Respository Class
+     - Create  Service Class
+     - Create  Controller Class
+
+    RUN APPLICATIONS
+        http://localhost:8080/api/applicants
+            {
+    "name" :"Jan Joe",
+    "email":"joes@example.com",
+    "phone" :"0790883838345",
+    "status":"Inactive",
+	  "resume": {
+				"content": "Add content for Jan Joe Resume"
+                },
+                "applications":[
+                {
+                "status": "developer",
+                "position": "position"
+                }
+                ]
+                }
+
+     ERROR
+     .PropertyValueException: not-null property references a null or transient value for entity
+       {
+            "timestamp": "2026-12-03T22:35:24.706Z",
+            "status": 500,
+            "error": "Internal Server Error",
+            "path": "/api/applicants"
+        }
+
+     PROBLEM
+        application-management-system/src/main/java/com/example/management/service/ApplicantService.java
+       public Applicant saveApplicantCrud(Applicant applicant) {
+        /**Resume will be added first because of cascade*/
+        Resume resume = applicant.getResume();
+        if (resume != null){
+            resume.setApplicant(applicant);
+        }
+
+       return applicantCrudRepository.save(applicant);
+        //return null;
+    }
+
+    TO
+     public Applicant saveApplicantCrud(Applicant applicant) {
+        /**Resume will be added first because of cascade one- one*/
+        Resume resume = applicant.getResume();
+        
+        if (resume != null){
+            resume.setApplicant(applicant);
+        }
+
+        // One-to-Many: Associate Applications with Applicant
+        List<Application> applications = applicant.getApplications();
+
+        //One to many
+        if (applications != null){
+            for (Application application : applications) {
+                application.setApplicant(applicant);
+            }
+        }
+       return applicantCrudRepository.save(applicant);
+        //return null;
+    }
+
+# 3 MANY TO MANY RELATIONSHIP (LIST)
+
+        Job
+         id     long pk
+         title  string
+         description string
+            |* Many
+            |
+            |* Many 
+        applications
+        id   long pk
+        status  string
+        position  string    
+        applicantId  long fk
+           |*(Many)
+           |
+           |
+           |
+           |1(one)
+         applicants                     resume
+          id long pk                   id    long pk 
+          name    string               content     string
+          email   string  -One-------One---applicantId long fk
+          phone   string
+          status  string  
+
+     IT ADVISED TO CREATE A SEPARATE TABLE FOR MANY TO MANY RELATIONSHIP ,STORE JOB ID AND APLLICANT ID 
+
+      The join  table will look something like this 
+
+        applicantId                     jobId
+        1                                101
+        1                                102
+        2                                101
+        3                                103
+     
+     Add an Entity to Applicant 
+  
+    
+    `
  
     
          

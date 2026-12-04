@@ -2,6 +2,8 @@ package com.example.management.service;
 
 import com.example.management.entity.Applicant;
 
+import com.example.management.entity.Application;
+import com.example.management.entity.Resume;
 import com.example.management.repositories.ApplicantCrudRepository;
 import com.example.management.repositories.ApplicantJpaRepository;
 import com.example.management.repositories.ApplicantPagingAndSortingRepository;
@@ -54,7 +56,22 @@ public class ApplicantService {
 
 
     public Applicant saveApplicantCrud(Applicant applicant) {
+        /**Resume will be added first because of cascade one- one*/
+        Resume resume = applicant.getResume();
 
+        if (resume != null){
+            resume.setApplicant(applicant);
+        }
+
+        // One-to-Many: Associate Applications with Applicant
+        List<Application> applications = applicant.getApplications();
+
+        //One to many
+        if (applications != null){
+            for (Application application : applications) {
+                application.setApplicant(applicant);
+            }
+        }
        return applicantCrudRepository.save(applicant);
         //return null;
     }
