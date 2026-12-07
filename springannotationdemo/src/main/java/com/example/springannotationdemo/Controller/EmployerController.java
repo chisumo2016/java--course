@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 public class EmployerController {
 
     @RequestMapping(path = "/employer", method = RequestMethod.GET)
-
+     @ResponseBody
     public String getEmployer() {
         return "Employer";
     }
