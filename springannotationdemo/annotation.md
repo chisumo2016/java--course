@@ -76,7 +76,21 @@
                 }
 
       @ResponseBody  - Will return the json body
-      @Component
-      @Service
+
+      @Component  - As ou mark a class as component, spring will create an instance of the class and manage it
+      
+     @Service  - Convert to object  , is the specialization of component 
+               will the business logic  from backend
+        Create package called Service 
+        Create a class called EmployeeService 
+            EmployeeService employeeService = new EmployeeService();
+
+        @Service  
+        public class EmployeeService {
+        
+            public String getEmployee() {
+                return "Employee";
+            }
+        }
       @Repository
       @Autowired
