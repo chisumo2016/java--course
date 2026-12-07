@@ -62,7 +62,19 @@
                     return "Employer id";
                 }
 
-      @RequestBody
+      @RequestBody - will accept the json body from the client, convert to object
+          localhost:8080/addEmployee   POST
+            {
+               "name": "John Doe",
+               "empId": "J1233",
+               "department": "IT",
+            }
+
+           @PostMapping("/addEmployee")
+                public String addEmployee(@RequestBody Employee employee) {
+                    return "Employee added";
+                }
+
       @ResponseBody  - Will return the json body
       @Component
       @Service

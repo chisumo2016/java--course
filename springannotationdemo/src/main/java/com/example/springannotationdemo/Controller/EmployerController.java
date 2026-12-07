@@ -23,7 +23,7 @@ public class EmployerController {
     }
 
     @PostMapping("/addEmployee")
-    public String addEmployee(Employee employee) {
+    public String addEmployee(@RequestBody Employee employee) {
         return "Employee added";
     }
 
