@@ -41,7 +41,14 @@
         @DeleteMapping(path = "/deleteEmployee")
 
       @PathVariable
-      @RequestParam
+
+      @RequestParam 
+        we 're going to accept the request from user pass to use 
+        Fetch single value from the URL eg by id 
+             @GetMapping(path = "/employerById")
+                public String getEmployerId(@RequestParam Integer empId) {
+                    return "Employer id";
+                }
       @RequestBody
       @ResponseBody  - Will return the json body
       @Component
