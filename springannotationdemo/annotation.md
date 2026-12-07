@@ -12,6 +12,7 @@
 
       @RestController
       @RequestMapping
+              @RequestMapping(path = "/employer", method = RequestMethod.GET)
       @GetMapping
       @PostMapping
       @PutMapping
@@ -19,7 +20,7 @@
       @PathVariable
       @RequestParam
       @RequestBody
-      @ResponseBody
+      @ResponseBody  - Will return the json body
       @Component
       @Service
       @Repository
