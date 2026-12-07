@@ -17,6 +17,11 @@ public class EmployerController {
         return "Employer id";
     }
 
+    @GetMapping(path = "/employerByIdByPathId/{empId}")
+    public String getEmployerByPathID(@PathVariable Integer empId) {
+        return "Employer id";
+    }
+
     @PostMapping("/addEmployee")
     public String addEmployee(Employee employee) {
         return "Employee added";

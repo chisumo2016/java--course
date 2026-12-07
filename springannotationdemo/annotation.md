@@ -41,6 +41,18 @@
         @DeleteMapping(path = "/deleteEmployee")
 
       @PathVariable
+         localhost:8080/employerByIdByPathId/1
+
+          @GetMapping(path = "/employerByIdByPathId/{empId}")
+            public String getEmployerByPathID(@PathVariable Integer empId) {
+                return "Employer id";
+            }
+
+          or
+           @GetMapping(path = "/employerByIdByPathId/{id}")
+            public String getEmployerByPathID(@PathVariable( name = "id") Integer empId) {
+                return "Employer id";
+            }
 
       @RequestParam 
         we 're going to accept the request from user pass to use 
@@ -49,6 +61,7 @@
                 public String getEmployerId(@RequestParam Integer empId) {
                     return "Employer id";
                 }
+
       @RequestBody
       @ResponseBody  - Will return the json body
       @Component
