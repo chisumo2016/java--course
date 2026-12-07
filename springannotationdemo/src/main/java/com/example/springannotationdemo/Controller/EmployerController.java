@@ -1,15 +1,22 @@
 package com.example.springannotationdemo.Controller;
 
 import com.example.springannotationdemo.Entity.Employee;
+import com.example.springannotationdemo.Service.EmployeeService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class EmployerController {
 
+    @Autowired
+    EmployeeService employeeService;
+
+
     @GetMapping(path = "/employer")
     public String getEmployer() {
-        return "Employer";
+
+        return employeeService.getEmployee();
     }
 
     @GetMapping(path = "/employerById")

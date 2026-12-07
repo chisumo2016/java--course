@@ -110,3 +110,28 @@
 
 
       @Autowired
+         To inject the dependency injection  inside the class
+         You want to bring the service into controller
+             @Autowired
+             EmployeeService employeeService;
+
+         Spring will inject the dependency injection for us
+        We can be ready to call the backend service
+         But Service will not hva any idea .We will connect to databas /repos
+
+     
+            public class EmployeeService {
+
+                    @Autowired
+                     EmployeeRepository employeeRepository;
+                
+                    public String getEmployee() {
+                        return "Employee";
+                    }
+                }
+
+         We call in 3 different ways
+            Field Autowiring/Injection
+            Setter Injection
+            Constructor Injection
+        
