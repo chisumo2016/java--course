@@ -11,6 +11,10 @@
                         jetty
 
       @RestController
+             Is the combination of  @Controller and @ResponseBody
+        
+            RestController = @Controller + @ResponseBody combination of these 2
+
       @RequestMapping
               @RequestMapping(path = "/employer", method = RequestMethod.GET)
       @GetMapping
