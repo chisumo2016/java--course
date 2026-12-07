@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class SpringannotationdemoApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(SpringannotationdemoApplication.class, args);
 	}
 
