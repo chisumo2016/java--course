@@ -32,8 +32,15 @@
 
       - How to create beans
             2 Ways 
-              1: @Component
-              2: @Bean
+              1: @Component , @Repository , @Service , @Controller
+                     @Component
+                    public class ProductService { // POJO
+                        public ProductService(){
+                            System.out.println("ProductService");
+                        }
+                    }
+
+              2: @Bean and @Configuration
 
 
       - How to check if the beans are present in applications ?
