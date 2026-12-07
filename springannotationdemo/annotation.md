@@ -93,4 +93,20 @@
             }
         }
       @Repository
+          Another component of specilization only
+          Talk to DB
+          This class will do some db operation 
+          Create a package called Repository 
+          Create a class  called EmployeeRepository
+          This class will do some db operation 
+            @Repository
+            public class EmployeeRepository {
+            
+                public String getEmployeeName(){
+                    //db operation - get employee from db
+                    return "John";
+                }
+            }
+
+
       @Autowired
