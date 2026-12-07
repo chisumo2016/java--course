@@ -10,7 +10,7 @@
                         jboss
                         jetty
 
-      @RestController
+      @RestController (not rendering the UI rather than JSON)
              Is the combination of  @Controller and @ResponseBody
         
             RestController = @Controller + @ResponseBody combination of these 2
@@ -18,9 +18,28 @@
       @RequestMapping
               @RequestMapping(path = "/employer", method = RequestMethod.GET)
       @GetMapping
+           Its an interface which is used to map HTTP GET requests onto specific handler methods.
+           @RequestMapping(path = "/addEmployee", method = RequestMethod.POST)
+            public String addEmployee(Employee employee) {
+                return "Employee added";
+            }
+
+      @RequestMapping(path = "/employer", method = RequestMethod.GET) TO 
+
+      @GetMapping("/employer")
+
       @PostMapping
+            @RequestMapping(path = "/addEmployee", method = RequestMethod.POST)
+             @PostMapping("/addEmployee")
+
       @PutMapping
+        @RequestMapping(path = "/updateEmployee", method = RequestMethod.PUT)
+        PutMapping("/updateEmployee")
+
       @DeleteMapping
+        @RequestMapping(path = "/deleteEmployee", method = RequestMethod.DELETE)
+        @DeleteMapping(path = "/deleteEmployee")
+
       @PathVariable
       @RequestParam
       @RequestBody
