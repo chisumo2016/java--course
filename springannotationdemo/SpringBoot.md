@@ -1,4 +1,6 @@
 # SPRING BEANS AND APPLICATION CONTEXT
+     https://www.youtube.com/watch?v=DQbkePm2ims
+
      - What is Bean
          Is a Java Object managed by Spring Container
      - What is Application Context ?
@@ -42,8 +44,32 @@
 
               2: @Bean and @Configuration
 
+                    @Configuration
+                    public class PaymentConfig {
+                    
+                        @Bean
+                        public PaymentService creditCardPayment() {
+                            return new CreditCardService();
+                        }
+                    
+                        @Bean
+                        public PaymentService gpayPaymentService() {
+                            return  new GpayService();
+                        }
+                    }
 
       - How to check if the beans are present in applications ?
          1) Using Actuators 
              http://localhost:8080/actuator/beans
-         1) Using Object of application Context
+
+         2) Using Object of application Context
+             You can applicationContext to  fetch/get all beans which are present in application
+              ApplicationContext applicationContext = SpringApplication.run(SpringannotationdemoApplication.class, args);
+              applicationContext.getBean("creditCardPaymentService");
+              applicationContext.getBean("gpayPaymentService");
+              System.out.println("content created");
+             
+             It Manage all the beans which are present in application
+             Is the implementation of IoC 
+             It is the implementation of Inversion of Control
+             It manage all the Beans inside the application .
