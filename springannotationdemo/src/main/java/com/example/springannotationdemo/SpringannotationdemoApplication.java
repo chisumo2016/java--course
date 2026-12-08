@@ -13,7 +13,7 @@ public class SpringannotationdemoApplication {
 		ConfigurableApplicationContext applicationContext = SpringApplication.run(SpringannotationdemoApplication.class, args);
 
 		applicationContext.getBean("productService");
-		applicationContext.getBean("creditCardPaymentService");
+		//applicationContext.getBean("creditCardPaymentService");
 		applicationContext.getBean("gpayPaymentService");
 		System.out.println("content created");
 	}
