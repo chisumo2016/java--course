@@ -14,14 +14,14 @@
 
             EXAMPLE
 
-                                  Business Objects (POJO) Plain O Java Object eg Book Object
+                                  Business Objects (POJO) -  Plain Old Java Object eg Book Object
                                         |
                                         | To convert the POJO into Spring Bean ,provides the configuration metadata to the Spring Container.
                                         |
                                         |
                                         |
-     Confguration Metadata ----------->The Spring Container the implementation will (Application Context)
-       (Annotation based)               |
+     Confguration Metadata--------->The Spring Container the implementation will (Application Context)
+       (Annotation based)            ( Application Context )        
                                         |
                                         |
                                     Ready To Use System
