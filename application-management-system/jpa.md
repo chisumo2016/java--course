@@ -1,6 +1,8 @@
 # SPRING DATA JPA
        https://www.youtube.com/watch?v=8J9BskeZrFY&t=19s
        https://www.youtube.com/watch?v=V4Mz8oEhn7k  - Postman
+        https://www.youtube.com/watch?v=7nonQ2dYgiE
+        https://www.youtube.com/watch?v=X3__pmlEJD0
      1 . Introduction and what is Spring Data JPA
      2 . JPA Architecture and Entity Lifecycle
      3 . Spring Data JPA Implementation
@@ -513,6 +515,8 @@
         3                                103
      
      Add an Entity to Applicant 
+
+   
   
     
     `
