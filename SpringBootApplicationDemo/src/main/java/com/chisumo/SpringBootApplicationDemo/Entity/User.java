@@ -5,24 +5,17 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class User { //user is dependent on order
-    //Order order = new Order(); //u cant instantiate an interface / tight coupling
 
-    //Order order = new OnlineOrder(); //concreate implementation to avoid tight coupling
+    Order order;
 
     @Autowired
-    Order order;
+    public void setOrder(Order order) {
+        this.order = order;
+    }
 
     public User() {
 
         System.out.println("Initializing User");
     }
 
-    public  void process(){
-        order.process();
-    }
-
-    public  static void main(String[] args){
-        User user = new User();
-        user.process();
-    }
 }

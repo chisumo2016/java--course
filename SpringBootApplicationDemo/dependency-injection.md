@@ -72,5 +72,45 @@
 
 
       2: Setter Injection
+            . Dependency is set using setter of field .
+            . We have to annotate the method using @Autowired.
+                    @Component
+                    public class User { //user is dependent on order
+                    
+                        Order order;
+                    
+                        @Autowired
+                        public void setOrder(Order order) {
+                            this.order = order;
+                        }
+                    
+                        public User() {
+                    
+                            System.out.println("Initializing User");
+                        }
+                    
+                    }
+            INSTEAD OF INJECTING THE AT FIELD LEVEL, we user the SETTER 
+
+             Advantages of Setter Injection
+             . Dependency can be changes anytime after object creation
+                eg in OnlineOrder class
+                        public static void main(String[] args) {
+                            User user = new User();
+                            Order order = new Order();
+                            user.setOrder(order);
+                        }
+             . Easy for Junit testing , we can pass mock objects in dependency easily ,
+
+             Disadvantages if Field Injection
+                 . Field cannot be marked as final
+                       eg final Order order;
+                 . Difficult ro read and mantain , as per standard s
+
+
+
+
+
+
       3: Constructor Injection (Used in IT industry)
           
