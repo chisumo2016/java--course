@@ -23,9 +23,9 @@
         Which comes outside the application will land to this controller.
 
       Example
-           User ---> Application
+                        Application
                         Server
-                        Tomcat   /getEmp---->DispatcherServlet -/getEmp-->uses HandlerMapping
+           User --->    Tomcat   /getEmp---->DispatcherServlet -/getEmp-->uses HandlerMapping
                         jboss
                         jetty
 

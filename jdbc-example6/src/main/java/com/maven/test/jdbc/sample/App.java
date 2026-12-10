@@ -19,7 +19,7 @@ public class App
       
        Connection con = DriverManager.getConnection(url, username, password);
        
-       
+       //CallableStatement - It allow to call the store procedure
 //       CallableStatement cs1 = con.prepareCall("{call MyInsertProc(? , ?, ?) }");
 //       cs1.setInt(1, 99);
 //       cs1.setString(2, "demoabc");

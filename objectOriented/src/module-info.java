@@ -5,5 +5,5 @@
  * 
  */
 module objectOriented {
-	requires java.desktop;
+	requires java.desktop; requires com.google.protobuf;
 }

@@ -6,7 +6,7 @@ import java.sql.*;
 
 //will give have the methods to interact with the database
 
-//(ORM) - Hibernate ,JPA
+//(ORM) - Hibernate ,JPA.md
 //Object Relational Mapping (ORM)
 //Account (domain object) <----------> table 'account'
 //obj <--------------> record

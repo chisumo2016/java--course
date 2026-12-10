@@ -17,3 +17,6 @@
     - Test API using Postman
     - Use H2 Database AND check values in db
     - use Spring Data JPA
+
+       Transactional
+          https://www.youtube.com/watch?v=lJjeSQDEwYY&list=PL-bgVzzRdaPimI4ERQ9gOtUKLEIALmoFL

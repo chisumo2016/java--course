@@ -1,100 +1,75 @@
-# SPRING BOOT
-        https://spring.io/projects/spring-data-relational
-        https://www.youtube.com/watch?v=8J9BskeZrFY&t=19s - Application
-        https://www.youtube.com/watch?v=V4Mz8oEhn7k  - Postman
-        https://www.youtube.com/watch?v=7nonQ2dYgiE  - Book Application Spring Boot
-        https://www.youtube.com/watch?v=X3__pmlEJD0  - Spring Annotations done
-        https://www.youtube.com/watch?v=ZIuXwXoEym4 - DI done
-        https://www.youtube.com/watch?v=KxWh70Xr35c - Spring Bean Life Cycle
-        https://www.youtube.com/watch?v=Pjo50v0yWZ0 - Spring Bean Scope  Done
-        https://www.youtube.com/watch?v=DQbkePm2ims - Bean -  done
-       https://www.youtube.com/watch?v=qaVE4Bp0Kus   - Understanding Spring Bean and Bean Lifecycle  done
-   
-        https://www.youtube.com/watch?v=V4Mz8oEhn7k
+# SPRING BEANS AND APPLICATION CONTEXT
+     https://www.youtube.com/watch?v=DQbkePm2ims
 
-## Introduction to Spring Boot
-      . What Problem It solves
-      . Features and Advantages
+     - What is Bean
+         Is a Java Object managed by Spring Container
+     - What is Application Context ?
+           Its the backbone of application, will manage the beans eg beens injection, bean dependencies , bean delation and lifecycle of beans.
+           Is the actual object which refer to all beans
+           Spring IoC Container - is responsible for managing the lifecycle of beans and providing them to the application.
+                                  along with the configuration and dependencies of the beans.
+                                 Like a  BOX 
+           The implementation of Spring IoC Container will be APPLICATION CONTEXT.
+           They use interchangebly.
 
-## Setting Up Initial Boot Project
-      . Setup Simple Spring Boot project
-      . Understand Layered architecture
-    
-## Understand Maven and Gradle Build Tools
+            EXAMPLE
 
-## Understanding Spring Boot  Annotations
-    @SpringBootApplication
-    @Controller
-    @RestController
-    @RequestMapping
-    @GetMapping
-    @PostMapping
-    @PutMapping
-    @DeleteMapping
-    @PathVariable
-    @RequestParam
-    @RequestBody
-    @ResponseBody
-    @Component
-    @Service
-    @Repository
-    @Autowired
-     ETC
-## Understanding Dependency Injection
-    3 Types of Dependency Injection
-        . Field Injection
-        . Setter Injection
-        . Constructor Injection
+                                  Business Objects (POJO) Plain O Java Object eg Book Object
+                                        |
+                                        | To convert the POJO into Spring Bean ,provides the configuration metadata to the Spring Container.
+                                        |
+                                        |
+                                        |
+     Confguration Metadata ----------->The Spring Container the implementation will (Application Context)
+       (Annotation based)               |
+                                        |
+                                        |
+                                    Ready To Use System
 
-## Configuring Spring Boot Application
-      . Application Properties
-      . Profile Specific config (test, prod)
+        eg   Book.java
+              @Service
+                public class Book{
+                }
+       Will store all the beans inside the application.
 
-## Understand Spring Beans And LifeCycle
+      - How to create beans
+            2 Ways 
+              1: @Component , @Repository , @Service , @Controller
+                     @Component
+                    public class ProductService { // POJO
+                        public ProductService(){
+                            System.out.println("ProductService");
+                        }
+                    }
 
-## Understand Spring Bean Scope 
-    
-     4 Types @Scope
-        . Singleton
-        . Prototype
-        . Request
-        . Session
+              2: @Bean and @Configuration
 
-## Spring Boot Data access
-      . Spring Data JPA
-      . Spring  JDBC
+                    @Configuration
+                    public class PaymentConfig {
+                    
+                        @Bean
+                        public PaymentService creditCardPayment() {
+                            return new CreditCardService();
+                        }
+                    
+                        @Bean
+                        public PaymentService gpayPaymentService() {
+                            return  new GpayService();
+                        }
+                    }
 
-## RESTful API Using Spring Boot
-## Spring Boot Security
-     . Authentication
-     . Authorization
+      - How to check if the beans are present in applications ?
+         1) Using Actuators 
+             http://localhost:8080/actuator/beans
 
-## Spring Boot Logging
-## Spring Boot Exception Handling
-## Spring Boot Caching
-## Spring Boot Interceptor
-## Spring Boot Scheduling
-## Spring Boot Unit Testing
-      . JUnit
-      . Mockito
-## Spring Boot Actuators
-     . Health Indicators
-     . Metrics
-     . Beans
-## Deploying Spring Boot Application
-      . Tomcat
-      . Docker
-      . Using CICD -Jenkins
-      . Cloud
-      . Kubernetes
-## microservices With Spring Boot
-    . Introduction
-    . Register Microservices using Eureka
-    . Tracing the request in multiple microservices
-         - Sleuth and Zipkin
-         - Sleuth links trace id with request
-         - Zipkin help to visualize using trace id
-    . Api Gateway
-    . Spring Cloud Config
-
-## Build Spring Boot Project
+         2) Using Object of application Context
+             You can applicationContext to  fetch/get all beans which are present in application
+              ApplicationContext applicationContext = SpringApplication.run(SpringannotationdemoApplication.class, args);
+              applicationContext.getBean("creditCardPaymentService");
+              applicationContext.getBean("gpayPaymentService");
+              System.out.println("content created");
+             
+             It Manage all the beans which are present in application
+             Is the implementation of IoC 
+             It is the implementation of Inversion of Control
+             It manage all the Beans inside the application .

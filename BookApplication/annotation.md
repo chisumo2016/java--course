@@ -1,4 +1,21 @@
 # SPRING BOOT ANNOTATION
+     REST API
+            @Controller
+              @RestController
+              @RequestMapping
+              @GetMapping
+              @PostMapping
+              @PutMapping
+              @DeleteMapping
+              @PathVariable
+              @RequestParam
+              @RequestBody
+              @ResponseBody
+              @Component
+              @Service
+              @Repository
+              @Autowired
+       
       @Controller
         Is the class which handles HTTP requests and returns responses.(Write API)
         Which comes outside the application will land to this controller.
@@ -15,7 +32,7 @@
         
             RestController = @Controller + @ResponseBody combination of these 2
 
-      @RequestMapping
+      @RequestMapping : map the incoming HTTP requests onto specific handler methods.
               @RequestMapping(path = "/employer", method = RequestMethod.GET)
       @GetMapping
            Its an interface which is used to map HTTP GET requests onto specific handler methods.
