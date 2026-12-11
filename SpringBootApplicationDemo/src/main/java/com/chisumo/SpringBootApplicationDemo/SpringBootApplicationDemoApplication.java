@@ -10,7 +10,7 @@ import org.springframework.context.annotation.FilterType;
 @SpringBootApplication
 
 @ComponentScan(
-		basePackages = "com.chisumo.SpringBootApplicationDemo.chisumoassistance",
+		basePackages = "com.chisumo.SpringBootApplicationDemo",
 		excludeFilters = @ComponentScan.Filter(
 				type = FilterType.ASSIGNABLE_TYPE,
 				classes = {DeprecatedUtilityService.class}
@@ -23,6 +23,8 @@ public class SpringBootApplicationDemoApplication {
 		ConfigurableApplicationContext applicationContext = SpringApplication.run(SpringBootApplicationDemoApplication.class, args);
 
 		System.out.println("content created");
+
+		applicationContext.close(); //Bean will be destroyed when the application context is closed.
 	}
 
 }

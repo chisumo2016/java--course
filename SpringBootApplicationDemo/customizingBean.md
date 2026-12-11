@@ -1,0 +1,78 @@
+# Customizing The Nature of a Bean in LifeCycle
+
+      . What are Custom Actions while Bean Creation
+      . Inteface to customize Bean Nature (Traditional Approach)
+          . InitalizationBean
+          . DisposableBean
+      . @PostConstruct and @PreDestroy annotation
+
+# What are Custom Actions while Bean Creation
+    . Let the bean perform certain actions upon creation/initialization and destruction of your beans .
+    . Perform Actions After Bean Creation.
+    . Perform Actions Before Destroying Bean.
+
+       Diagram
+                        Business Object
+                            (POJO)
+                               |   |↓
+                               |   |
+                               |   |
+                               |   |
+                               |   |
+                               |   |↓
+    Configuration
+    Metadata   ---------->The Spring Container (ApplicationContext) (Bean will created here)
+    Annotations
+                                |
+                                |↓
+                                |↓
+                                |
+                                |
+                                |
+                                |
+                                |   
+                        Ready To Use System
+    Initialization after creating the bean  
+    Before destroying the bean  we realease some connection
+
+    Let modify our Diagram Life Cycle Of The Beans
+
+                             Business Object
+                            (POJO)
+                               |   |↓
+                               |   |
+                               |   |
+                               |   |
+                               |   |
+                               |   |↓
+    Configuration           Star Spring Container 
+    Metadata   ---------->  Bean Creation (@ComponentScan)
+    (Annotations )          Dependency Injection
+                                |
+                                |
+                                |↓
+                                |↓
+                      (Custom Action After Creating a  Beans)
+                                |↓
+                                |
+                                |
+                                | ↓  
+                        Ready To Use System----->(Custom Action Before destroying Beans)---->Bean Destroyed ----------->Application Stop
+
+# Interface to customize Bean Nature (Traditional Approach)
+    . InitializingBean
+         public class ProductService implements InitializingBean {
+            @Override
+            public void afterPropertiesSet() throws Exception {
+                System.out.println("InitializingBean");
+            }
+
+    . DisposableBean
+          public class ProductService implements InitializingBean , DisposableBean{
+             @Override
+            public void destroy() throws Exception {
+                System.out.println("destroy");
+            }
+    When you run the application , the detsroy message will not printed . The bean is destroyed when the application context is closed.
+    eg db connection , flushing  , garbage collection
+            
