@@ -133,6 +133,60 @@
                    eg  final Order order;
              . Fail Fast - Fail at compilation only in case of missing dependencies .
 
+                     @Component
+                    public class User {
+                    Order order;
+                    OnlineOrder onlineOrder;
+                
+                
+                    @Autowired
+                    public User(Order order, OnlineOrder onlineOrder) {
+                
+                        this.onlineOrder = onlineOrder;
+                        this.order = order;
+                        System.out.println("Initializing User");
+                    }
+
+# Problem faced during DI
+     1) Circular Dependency
+        eg
+          Autowiring Order inside User and User inside Order
+        Order ---------(Adding Order inside)----------->User
+        |                                               |
+        Order <---------(Adding Order Order)-----------User
+        
+        Order is depend on User
+        User is depend on  Order
+
+       To resolve that we can use Lazy Annotation .
+                @Autowired
+                @Lazy
+                public User(Order order) {
+                    this.order = order;
+                    System.out.println("Initializing User");
+                }
+
+        The second way to use PostConstruct
+                @PostConstruct
+                public  void init() {
+                    order.setOrder(this);
+                }
+
+
+     2) Unsatisfied Dependency
+           1. @Primary
+           2. @Qualifier
+
+           @Autowired
+            public User(@Qualifier("onlineOrder") Order order ) {
+                this.order = order;
+        
+                System.out.println("Initializing User");
+            }
+
+      IF you have one interface and u have multiple implementation of that interface then you can use @Qualifier to specify which implementation to use.
+
+
 
 
 

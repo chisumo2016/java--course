@@ -1,9 +1,11 @@
 package com.chisumo.SpringBootApplicationDemo.Entity;
 
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 @Component
-public class OnlineOrder{
+
+public class OnlineOrder implements Order{
 
     public OnlineOrder() {
         System.out.println("Init OnlineOrder");
