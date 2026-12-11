@@ -10,12 +10,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class PaymentConfig {
 
-    @Bean
+    //@Bean
     public PaymentService creditCardPaymentService(){
         return new CreditCardService();
     }
 
-    @Bean
+    //@Bean
     public PaymentService gpayPaymentService()
     {
         return new GPayService();

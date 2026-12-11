@@ -4,8 +4,7 @@ import com.chisumo.SpringBootApplicationDemo.Entity.Product;
 import com.chisumo.SpringBootApplicationDemo.Repository.ProductRepository;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
-import org.springframework.beans.factory.DisposableBean;
-import org.springframework.beans.factory.InitializingBean;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +14,9 @@ import java.util.Optional;
 @Service
 public class ProductService {  //implements InitializingBean , DisposableBean
 
-    private final ProductRepository productRepository;
+    ProductRepository productRepository;
+
+
 
     @Autowired
     public  ProductService(ProductRepository productRepository){
@@ -42,6 +43,10 @@ public class ProductService {  //implements InitializingBean , DisposableBean
 //    public void destroy() throws Exception {
 //        System.out.println("destroy");
 //    }
+
+    public ProductService(){
+        System.out.println("Product Service");
+    }
     public Product addProduct(Product product){
         return productRepository.save(product);
     }
