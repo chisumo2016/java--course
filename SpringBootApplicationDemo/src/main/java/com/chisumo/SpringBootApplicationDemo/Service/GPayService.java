@@ -1,0 +1,9 @@
+package com.chisumo.SpringBootApplicationDemo.Service;
+
+public class GPayService implements PaymentService {
+
+    @Override
+    public void processPayment(double amount) {
+        System.out.println("Processing payment  using GPay");
+    }
+}
