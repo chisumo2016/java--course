@@ -69,7 +69,7 @@
                     public final Order order;
     
              . Chances of NPE (no point of exception)
-
+                    
 
       2: Setter Injection
             . Dependency is set using setter of field .
@@ -110,7 +110,43 @@
 
 
 
-
-
       3: Constructor Injection (Used in IT industry)
+          . Dependency will be resolved at time of INITIALIZATION of object .
+          . It's recommended to use constructor injection as it's more secure and reliable .
+                    @Autowired
+                    public User(Order order) {
+                
+                        System.out.println("Initializing User");
+                    }
+
+          WHEN 1 constructor is present, @Autowired is not mandatory .
+                public User(Order order) {
+                
+                        System.out.println("Initializing User");
+                    }
+          
+          Advantages of Constructor Injection
+             . All mandatory dependencies will be injected at time of initialization itself .
+             . Makes 100% sure that our object will be initialized with all the required dependencies .
+             . Avoids NullPointer Exception (NPE) .
+             . We can create immutable objects . using constructor injection .
+                   eg  final Order order;
+             . Fail Fast - Fail at compilation only in case of missing dependencies .
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           
           

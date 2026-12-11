@@ -6,16 +6,30 @@ import org.springframework.stereotype.Component;
 @Component
 public class User { //user is dependent on order
 
-    Order order;
+    final Order order;
+    OnlineOrder onlineOrder;
+
 
     @Autowired
-    public void setOrder(Order order) {
+    public User(Order order, OnlineOrder onlineOrder) {
+
+        this.onlineOrder = onlineOrder;
         this.order = order;
-    }
-
-    public User() {
-
         System.out.println("Initializing User");
     }
 
 }
+//
+//    @Autowired
+//    public User(OnlineOrder onlineOrder) {
+//
+//        this.onlineOrder = onlineOrder;
+//        System.out.println("Initializing User");
+//    }
+
+//Setter Injection
+//    @Autowired
+//    public void setOrder(Order order) {
+//        this.order = order;
+//    }
+//
