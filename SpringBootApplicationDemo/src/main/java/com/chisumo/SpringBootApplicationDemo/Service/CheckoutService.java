@@ -13,7 +13,7 @@ public class CheckoutService {
       private  final PaymentService paymentService;
 
       @Autowired
-    public CheckoutService(@Qualifier("GPayService") PaymentService paymentService) {
+    public CheckoutService( PaymentService paymentService) { //@Qualifier("GPayService")
         this.paymentService = paymentService;
     }
 
