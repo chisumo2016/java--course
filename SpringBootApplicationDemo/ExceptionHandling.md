@@ -65,4 +65,66 @@
         Client -------> ProductController -------> ProductService -------> ProductRepository ---> Database
         Client <------- ProductController <------- ProductService <------- ProductRepository <--- Database 
         our client<-----exception thrown  <------ (empty )         <------ (empty )  <------      product is empty DB)
-             <----------- xceptionHandler - handle by this controller not by API
+        <----------- exceptionHandler - handle by this controller not by API
+
+#  Need Of Controller Advice and Implementation
+       Create a new OrderController add the exception but what if you have 100 controllers will create that method
+       to each controller ? NO
+
+        WHERE THE CONTROLLER ADVICE COMES INTO PICTURE
+        It will centralize the exception handling logic in one place, making it easier to manage and maintain.
+        Will have to create a generic class to handle the exception in one place and use it in all the controllers.
+        Create a new class GlobalExceptionHandler and add the annotation @ControllerAdvice
+                    @ControllerAdvice
+                    public class GlobalExceptionHandler {
+                    @ExceptionHandler(ProductNotFoundException.class)
+                    public ResponseEntity<?> handlerProductNotFoundException(ProductNotFoundException exception) {
+                    ErrorResponse productNotFound = new ErrorResponse(
+                    LocalDateTime.now(), exception.getMessage(), "Product Not Found ");
+                    
+                            return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
+                        }
+                    }
+        @ControllerAdvice doesnt have @ResponseBody annotation ,You need to add .
+
+                    @ControllerAdvice
+                    public class GlobalExceptionHandler {
+                    @ExceptionHandler(ProductNotFoundException.class)
+                    @ResponseBody
+                    public ResponseEntity<?> handlerProductNotFoundException(ProductNotFoundException exception) {
+                    ErrorResponse productNotFound = new ErrorResponse(
+                    LocalDateTime.now(), exception.getMessage(), "Product Not Found ");
+                    
+                            return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
+                        }
+                    }
+
+        OR     Being advised to use  @RestControllerAdvice if you are using REST
+
+                    @RestControllerAdvice
+                    public class GlobalExceptionHandler {
+                    @ExceptionHandler(ProductNotFoundException.class)
+
+                    public ResponseEntity<?> handlerProductNotFoundException(ProductNotFoundException exception) {
+                    ErrorResponse productNotFound = new ErrorResponse(
+                    LocalDateTime.now(), exception.getMessage(), "Product Not Found ");
+                    
+                            return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
+                        }
+                    }
+
+        GlobalExceptionHandler , you can add more exceptions inside the generics  controller .
+        GlobalExceptionHandler +  RestControllerAdvice = will make more sense to use in REST APIs.
+
+        Example:
+           Our Application
+        Client -------> ProductController -------> ProductService -------> ProductRepository ---> Database
+                        
+                        OrderController 
+          <----------------------------------- GenericExceptionHandler 
+        
+
+       
+        
+
+        

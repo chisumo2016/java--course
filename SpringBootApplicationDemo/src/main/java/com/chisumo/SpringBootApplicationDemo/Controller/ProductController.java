@@ -47,11 +47,4 @@ public class ProductController {
         return new ResponseEntity<>(createProduct, HttpStatus.OK);
     }
 
-    @ExceptionHandler(ProductNotFoundException.class)
-    public ResponseEntity<?> handlerProductNotFoundException(ProductNotFoundException exception) {
-        ErrorResponse productNotFound = new ErrorResponse(
-                LocalDateTime.now(), exception.getMessage(), "Product Not Found ");
-
-        return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
-    }
 }
