@@ -16,8 +16,6 @@ public class ProductService {  //implements InitializingBean , DisposableBean
 
     ProductRepository productRepository;
 
-
-
     @Autowired
     public  ProductService(ProductRepository productRepository){
         this.productRepository = productRepository;
@@ -51,7 +49,7 @@ public class ProductService {  //implements InitializingBean , DisposableBean
         return productRepository.save(product);
     }
 
-    public Optional<Product> getProductById(Integer id){
+    public Optional<Product> findById(Integer id){
         return productRepository.findById(id);
     }
 

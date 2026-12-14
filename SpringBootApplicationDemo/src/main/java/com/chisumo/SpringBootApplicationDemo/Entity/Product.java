@@ -8,18 +8,6 @@ import jakarta.persistence.Id;
 @Entity
 public class Product {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer id;
-    private String name;
-    private double price;
-
-    public Product(Integer id, String name, double price) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-    }
-
     public Integer getId() {
         return id;
     }
@@ -27,6 +15,43 @@ public class Product {
     public void setId(Integer id) {
         this.id = id;
     }
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Integer id;
+    private String name;
+    private double price;
+
+    // No-argument constructor
+    protected Product() {
+    }
+
+    // Parameterized constructor
+    public Product(Integer id, String name,
+                   double price, String description) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.description = description;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    private String description;
+
+    public Product( String name, double price, String description) {
+
+        this.name = name;
+        this.price = price;
+        this.description = description;
+    }
+
 
     public String getName() {
         return name;

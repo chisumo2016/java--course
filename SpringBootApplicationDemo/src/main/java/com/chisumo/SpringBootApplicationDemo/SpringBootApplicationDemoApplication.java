@@ -24,7 +24,7 @@ public class SpringBootApplicationDemoApplication {
 
 		System.out.println("content created");
 
-		applicationContext.close(); //Bean will be destroyed when the application context is closed.
+		//applicationContext.close(); //Bean will be destroyed when the application context is closed.
 	}
 
 }

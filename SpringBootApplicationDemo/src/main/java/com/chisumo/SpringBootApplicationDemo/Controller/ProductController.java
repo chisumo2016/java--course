@@ -1,17 +1,57 @@
 package com.chisumo.SpringBootApplicationDemo.Controller;
 
+import com.chisumo.SpringBootApplicationDemo.Entity.ErrorResponse;
+import com.chisumo.SpringBootApplicationDemo.Entity.Product;
+import com.chisumo.SpringBootApplicationDemo.Exception.ProductNotFoundException;
+import com.chisumo.SpringBootApplicationDemo.Service.ProductService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
 
 @RestController
-@RequestMapping("/products/v1")
+@RequestMapping("/api/v1/products")
 public class ProductController {
 
-    @GetMapping("/getProduct/{productId}")
-    public ResponseEntity<String> getBookById(@PathVariable("productId") Integer bookId) {
-        return ResponseEntity.ok("product");
+    @Autowired
+    ProductService productService;
+
+    @GetMapping("/getProductById/{productId}")
+    public ResponseEntity<?> getProductById(@PathVariable("productId") Integer productId) { // <?> generics
+
+            Product product = productService.findById(productId)
+                    .orElseThrow(() -> new ProductNotFoundException(
+                            "Product not found with Id :" + productId)
+                    );
+            return ResponseEntity.ok(product);
+
+    }
+
+    @GetMapping("/getProductByName/{name}")
+    public ResponseEntity<?> getProductByName(@PathVariable String name) {
+              Product product = productService.findByName(name)
+                      .orElseThrow(() -> new ProductNotFoundException(
+                              "Product not found with name" + name)
+                      );
+              return new ResponseEntity<>(product, HttpStatus.OK);
+    }
+
+
+    @PostMapping("/addProduct")
+    public ResponseEntity<Product> addProduct(@RequestBody Product product) {
+
+        Product createProduct = productService.addProduct(product);
+
+        return new ResponseEntity<>(createProduct, HttpStatus.OK);
+    }
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<?> handlerProductNotFoundException(ProductNotFoundException exception) {
+        ErrorResponse productNotFound = new ErrorResponse(
+                LocalDateTime.now(), exception.getMessage(), "Product Not Found ");
+
+        return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
     }
 }
