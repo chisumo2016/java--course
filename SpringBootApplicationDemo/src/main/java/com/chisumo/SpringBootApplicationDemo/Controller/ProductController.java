@@ -42,9 +42,16 @@ public class ProductController {
     @PostMapping("/addProduct")
     public ResponseEntity<Product> addProduct(@RequestBody Product product) {
 
-        Product createProduct = productService.addProduct(product);
-
-        return new ResponseEntity<>(createProduct, HttpStatus.OK);
+        Product createdProduct = productService.addProduct(product);
+        System.out.println("addProductController");
+        return new ResponseEntity<>(createdProduct, HttpStatus.OK);
     }
 
+//    @ExceptionHandler(ProductNotFoundException.class)
+//    public ResponseEntity<?> handlerProductNotFoundException(ProductNotFoundException exception) {
+//        ErrorResponse productNotFound = new ErrorResponse(
+//                LocalDateTime.now(), exception.getMessage(), "Product Not Found ");
+//
+//        return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
+//    }
 }

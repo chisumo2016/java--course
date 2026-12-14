@@ -9,13 +9,13 @@ import org.springframework.context.annotation.FilterType;
 
 @SpringBootApplication
 
-@ComponentScan(
-		basePackages = "com.chisumo.SpringBootApplicationDemo",
-		excludeFilters = @ComponentScan.Filter(
-				type = FilterType.ASSIGNABLE_TYPE,
-				classes = {DeprecatedUtilityService.class}
-		)
-)
+//@ComponentScan(
+//		basePackages = "com.chisumo.SpringBootApplicationDemo",
+//		excludeFilters = @ComponentScan.Filter(
+//				type = FilterType.ASSIGNABLE_TYPE,
+//				classes = {DeprecatedUtilityService.class}
+//		)
+//)
 
 public class SpringBootApplicationDemoApplication {
 

@@ -45,7 +45,9 @@ public class ProductService {  //implements InitializingBean , DisposableBean
     public ProductService(){
         System.out.println("Product Service");
     }
+
     public Product addProduct(Product product){
+        System.out.println("addProduct");
         return productRepository.save(product);
     }
 
