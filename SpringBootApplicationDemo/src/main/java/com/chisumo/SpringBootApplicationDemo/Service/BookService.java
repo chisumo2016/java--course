@@ -2,8 +2,13 @@ package com.chisumo.SpringBootApplicationDemo.Service;
 
 import com.chisumo.SpringBootApplicationDemo.Entity.Book;
 import com.chisumo.SpringBootApplicationDemo.Repository.BookRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
+
 
 import java.util.List;
 
@@ -12,6 +17,8 @@ public class BookService {
 
     @Autowired
     BookRepository bookRepository;
+
+    @Transactional(transactionManager = "transactionManager")
 
     public Book addBook(Book book) {
        return bookRepository.save(book);
@@ -32,5 +39,9 @@ public class BookService {
 
     public List<Book> getAllBooks() {
         return bookRepository.findAll();
+    }
+
+    private ResponseEntity<Void> getBookHeaedersByID(){
+        return ResponseEntity.ok().build();
     }
 }

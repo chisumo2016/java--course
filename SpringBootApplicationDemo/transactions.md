@@ -1,0 +1,255 @@
+# Spring Transactions and @Transactional Annotations
+
+    Critical Operations or Code Sections
+    Code segments where share resources are being accessed and modified
+     {
+        Read Hotell Room With ID 1
+           if RoomStatus is Available
+              update to booked
+     }
+     When multiple requests try to access this critical sectin, data inconsistency can occur.
+
+        Beb
+        Ben ---------book a flight----->plane
+        Babu
+        Everyone wants to book a window seat with ID 1
+
+     WHAT IS THE SOLUTION TO THIS PROBLEM? IS TRANSACTION
+
+# TRANSACTION
+    Helps to achieve ACID properties
+    
+     A (Atomicity)
+        Ensures all operations are completed successfully.If any operation fails then entire transaction is rolled back.
+            
+            Ben ------------> Bank ($) -------------> Paul
+            Initiated a transaction of $100 will debited from Ben's account and credited to Paul's account.
+            Request went to bank server and bank transfer to paul's account. But ERRO
+                Ben ------------> Bank ($) -------X------> Paul
+                Money never transferred to Paul's account.
+                Transaction is rolled back and Ben's account is not debited.
+
+     C (Consistency)
+        Ensures the DB state before and after transaction is consistent.
+             Ben ------------> Bank ($) -------X------> Paul
+
+     I (Isolation)
+        Ensures that, if multiple transactions are running in parallel, they do not interfere with each other.
+
+     D (Durability)
+        Ensures that committed transaction will never be lost despite system failures.
+
+     Transaction follows ACID properties.
+
+# How does transaction work?
+        BEGIN_TRANSACTION
+            -Debit from Ben's account (A)  - business logic
+            -Credit to Paul's account (B)  - business logic
+           If All Success
+                COMMIT;
+           Else
+                ROLLBACK;
+        END_TRANSACTION
+
+       You need @transaction
+
+       Add the package in pom.xml
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-data-jpa</artifactId>
+		  </dependency>
+
+        @Transactional
+        public Book addBook(Book book) {
+           return bookRepository.save(book);
+        }
+
+       On application level, add @EnableTransactionManagement
+
+        @EnableTransactionManagement - will allow to enable transaction management
+        Although its not necessary and spring will do it automatically, it is recommended to add it for clarity and explicitness.
+        public class SpringBootApplicationDemoApplication {}
+
+      Can be applied at CLASS level or METHOD level.
+
+# METHOD / FUNCTION LEVEL
+    Only method /function  will be transactional
+       @Transactional
+       public Book addBook(Book book) {
+          return bookRepository.save(book);
+       }
+
+# CLASS LEVEL
+    - It will allow all the PUBLIC method and not the PRIVATE methods
+       @Transactional
+       public class BookService {
+          public Book addBook(Book book) {
+             return bookRepository.save(book);
+          }
+       }
+
+# Transaction Management in Spring use AOP   
+
+     Transaction Management in Spring use AOP 
+        |
+        |
+        |------------------>Uses pointcut expression to search for methods annotated with @Transactional
+        |                   @within("org.springframework.transaction.annotation.Transactional")
+        |
+        |
+        |
+        |------------------>Once point cut expression matches, eua an "Around" type advice (before and after function)
+        |                   invokeWithinTransaction method present in TransactionInterceptor class
+        |
+# Three Job which invokeWithinTransaction with DO
+     . Create Transaction
+     . Invoke Class/ Method
+     . Commit / Rollback Transaction
+
+    Add debug inside the BookService class in add  method
+    Add debug inside the BookControler class in add  method
+
+    Use the Postman to test the transaction management
+
+    How it works internally
+
+# Transactional Context
+      
+# Transaction Managers in spring
+        . Core component in Transactions
+        . Responsible for managing transactions
+            Example
+                 1. Create Transaction
+                 2. Invoke Class/ Method
+                 3. Commit / Rollback Transaction
+
+        This is parent interface for all transaction managers
+                            
+                              Interface
+                        TransactionManager  (Parent Interface)
+                                |
+                                |  extends
+                                |
+                                ▼ Interface
+                        PlatformTransactionManager.java -----------> getTransaction,Commit ,Rollback  (3 Abstract Methods)
+                                |
+                                |
+                                |
+                                ▼ Abstract class
+                        AbstractionPlatformTransactionManager.java -----------> Provides Implementation of (getTransaction,Commit ,Rollback)
+                                |
+                                |
+                                |
+                                ▼
+        ----------------------------------------------------------------------------------------------------
+        |                       |    Concrete classes       |                                   |
+        |                       |                           |                                   |
+        DataSource              Hibernate                   JPA                                 JTA
+        TransactionManager      TransactionManager      TransactionManager                      TransactionManager (2 pahase commit transaction)
+        |
+        |
+        |
+        ▼
+        JDBC
+        TransactionManager
+
+        spring will choose on Runtime based on the configuration and requirements
+
+        Test on Consor
+        Debug mode ON BookService
+        TransactionAspectSupport.currentTransactionStatus
+
+# TWO TYPES OF TRANSACTION MANAGERS
+         1) Declarative - job done after declarative transaction management
+                . Transaction Management Through Annotation
+                . @Transactional
+                . Spring boot will choose appropriate transaction manager based on the configuration and requirements
+                . We can create explicit transaction manager and tell spring to choose .
+
+            Example
+                create the DataSourceTransactionManager
+                com/chisumo/SpringBootApplicationDemo/Config/AppConfig.java
+
+        Code:
+
+        Configuration
+        public class AppConfig {
+        
+                //JDBC connection
+                @Bean
+                DataSource dataSource(){
+                DriverManagerDataSource dataSource = new DriverManagerDataSource();
+                dataSource.setDriverClassName("org.h2.Driver"); //com.mysql.cj.jdbc.Driver
+                dataSource.setUrl("jdbc:h2:mem:testdb");
+                dataSource.setUsername("sa");
+                dataSource.setPassword("password");
+                return dataSource;
+            }
+
+            @Bean
+            public PlatformTransactionManager transactionManager(DataSource dataSource){
+                return new DataSourceTransactionManager(dataSource);
+            }
+        
+            @Bean
+            public TransactionTemplate transactionTemplate(PlatformTransactionManager transactionManager){
+                return new TransactionTemplate(transactionManager);
+            }
+        }
+    
+        How to use inside BookService
+
+                @Transactional(transactionManager = "transactionManager")
+
+                public Book addBook(Book book) {
+                   return bookRepository.save(book);
+                }
+
+         2) Programamatic
+                . Handle Transaction programmatically through code
+                . Flexible but diffucult to mantain
+                . Which case to use this > Very specific case 
+
+
+# Transaction Propagation     
+        1) REQUIRED
+        2) SUPPORTS
+        3) MANDATORY
+        4) REQUIRES_NEW
+        5) NOT_SUPPORTED
+        6) NEVER
+        7) NESTED
+
+# ISOLATION LEVEL
+        1) DEFAULT
+        2) READ_UCOMMITTED
+        2) READ_COMMITTED
+        3) REPEATABLE_READ
+        4) SERIALIZABLE
+
+# TRANSACTION TIMEOUTS
+
+# READ ONLY TRANSACTIONS
+       
+
+        
+                                
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+
+
