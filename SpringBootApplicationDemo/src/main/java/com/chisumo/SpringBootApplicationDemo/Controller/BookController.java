@@ -20,9 +20,9 @@ public class BookController {
             this.bookService = bookService;
         }
 
-    @PostMapping("/addBook")
-    public ResponseEntity addBook(@RequestBody Book book) {
-        bookService.addBook(book);
-        return ResponseEntity.ok().build();
+    @PostMapping("/createBook")
+    public ResponseEntity<Book> addBook(@RequestBody Book book) {
+        Book createBook = bookService.addBook(book);
+        return ResponseEntity.ok(createBook);
     }
 }
