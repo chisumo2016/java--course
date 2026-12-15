@@ -22,4 +22,9 @@ public class BookService {
     public Book updateBook(Book book) {
         return bookRepository.save(book);
     }
+
+    public void deleteBook(Integer id) {
+
+        bookRepository.deleteById(id);
+    }
 }
