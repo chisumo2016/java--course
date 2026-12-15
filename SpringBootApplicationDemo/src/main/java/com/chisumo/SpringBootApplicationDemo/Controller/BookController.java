@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/books")
 public class BookController {
@@ -16,6 +18,12 @@ public class BookController {
         public BookController(BookService bookService) {
             this.bookService = bookService;
         }
+
+    @GetMapping("/getAllBooks")
+    public ResponseEntity<List<Book>> getAllBooks() {
+        List<Book> books = bookService.getAllBooks();
+        return ResponseEntity.ok(books);
+    }
 
     @PostMapping("/createBook")
     public ResponseEntity<Book> addBook(@RequestBody Book book) {

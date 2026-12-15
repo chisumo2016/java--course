@@ -5,6 +5,8 @@ import com.chisumo.SpringBootApplicationDemo.Repository.BookRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class BookService {
 
@@ -26,5 +28,9 @@ public class BookService {
     public void deleteBook(Integer id) {
 
         bookRepository.deleteById(id);
+    }
+
+    public List<Book> getAllBooks() {
+        return bookRepository.findAll();
     }
 }
