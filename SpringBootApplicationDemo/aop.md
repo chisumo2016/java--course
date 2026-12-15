@@ -197,7 +197,7 @@
                 @Aspect
                 public class LoggingAspect {
                 
-                    @Pointcut("execution(* com.chisumo.SpringBootApplicationDemo.Service.*.*(..))") // the pointcut expression
+                    @Pointcut("execution(*com.chisumo.SpringBootApplicationDemo.Service.*.*(..))") // the pointcut expression
                     private void anyOldTransfer() {}
                 
                     @Around("anyOldTransfer()")
@@ -212,6 +212,100 @@
                     }
                 }
 # Pointcut Designators
+        1 : execution
+        2 : within : used in respective method class
+                @Pointcut("within(com.chisumo.SpringBootApplicationDemo.Service.ProductService)") // the pointcut expression
+                    private void anyOldTransfer() {}
+                
+                    @Around("anyOldTransfer()")
+                    public Object log(ProceedingJoinPoint joinPoint) throws Throwable{
+                
+                        System.out.println("Aspect log called");
+                            /*method / joint point call **/
+                        Object result = joinPoint.proceed();
+                        System.out.println("Aspect after log called");
+                
+                        return result;
+                    }
+        3 : @within
+                    @@Pointcut("@within(org.springframework.stereotype.Service")  // the pointcut expression
+                    private void anyOldTransfer() {}
+                
+                    @Around("anyOldTransfer()")
+                    public Object log(ProceedingJoinPoint joinPoint) throws Throwable{
+                
+                        System.out.println("Aspect log called");
+                            /*method / joint point call **/
+                        Object result = joinPoint.proceed();
+                        System.out.println("Aspect after log called");
+                
+                        return result;
+                    }
+        4 : annonation
+                    @Pointcut("@annotation(org.springframework.web.bind.annotation.PostMapping)") // the pointcut expression
+                    private void anyOldTransfer() {}
+                
+                    @Around("anyOldTransfer()")
+                    public Object log(ProceedingJoinPoint joinPoint) throws Throwable{
+                
+                        System.out.println("Aspect log called");
+                            /*method / joint point call **/
+                        Object result = joinPoint.proceed();
+                        System.out.println("Aspect after log called");
+                
+                        return result;
+                    }
+        5 : target
+                            @Pointcut("target(org.springframework.Service.ProductService)") // the pointcut expression
+                            private void anyOldTransfer() {}
+                        
+                            @Around("anyOldTransfer()")
+                            public Object log(ProceedingJoinPoint joinPoint) throws Throwable{
+                        
+                                System.out.println("Aspect log called");
+                                    /*method / joint point call **/
+                                Object result = joinPoint.proceed();
+                                System.out.println("Aspect after log called");
+                        
+                                return result;
+                            }
+        6 : @target
+                       @Pointcut("@target(org.springframework.stereotype.Service)") // the pointcut expression
+                        private void anyOldTransfer() {}
+                    
+                        @Around("anyOldTransfer()")
+                        public Object log(ProceedingJoinPoint joinPoint) throws Throwable{
+                    
+                            System.out.println("Aspect log called");
+                                /*method / joint point call **/
+                            Object result = joinPoint.proceed();
+                            System.out.println("Aspect after log called");
+                    
+                            return result;
+                        }
+
+           NOTE : all statrt with @ will work with annotations  AND REST THEM will work on CLASSES.
+
+        Use && to combine multiple pointcuts.
+                @Component
+                @Aspect
+                public class LoggingAspect {
+                
+                    @Pointcut("target(org.springframework.stereotype.Service) && @annotation(com.chisumo.SpringBootApplicationDemo.Service)") // the pointcut expression
+                    private void anyOldTransfer() {}
+                
+                    @Around("anyOldTransfer()")
+                    public Object log(ProceedingJoinPoint joinPoint) throws Throwable{
+                
+                        System.out.println("Aspect log called");
+                            /*method / joint point call **/
+                        Object result = joinPoint.proceed();
+                        System.out.println("Aspect after log called");
+                
+                        return result;
+                    }
+                }
+
 
             
 

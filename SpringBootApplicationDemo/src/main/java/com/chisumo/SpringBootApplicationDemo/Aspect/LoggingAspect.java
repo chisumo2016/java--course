@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 @Aspect
 public class LoggingAspect {
 
-    @Pointcut("execution(* com.chisumo.SpringBootApplicationDemo.Service.*.*(..))") // the pointcut expression
+    @Pointcut("target(org.springframework.stereotype.Service) && @annotation(com.chisumo.SpringBootApplicationDemo.Service)") // the pointcut expression
     private void anyOldTransfer() {}
 
     @Around("anyOldTransfer()")
