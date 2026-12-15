@@ -3,6 +3,7 @@ package com.chisumo.SpringBootApplicationDemo.Controller;
 import com.chisumo.SpringBootApplicationDemo.Entity.Book;
 import com.chisumo.SpringBootApplicationDemo.Service.BookService;
 import com.chisumo.SpringBootApplicationDemo.Service.FirstProgrammaticApproach;
+import com.chisumo.SpringBootApplicationDemo.Service.SecondProgrammaticApproach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,11 +18,14 @@ public class BookController {
 
       private final FirstProgrammaticApproach firstProgrammaticApproach;
 
+      private final SecondProgrammaticApproach secondProgrammaticApproach;
+
       @Autowired
-        public BookController(BookService bookService ,FirstProgrammaticApproach firstProgrammaticApproach) {
-            this.bookService = bookService;
-            this.firstProgrammaticApproach = firstProgrammaticApproach;
-        }
+        public BookController(BookService bookService , FirstProgrammaticApproach firstProgrammaticApproach, SecondProgrammaticApproach secondProgrammaticApproach) {
+             this.bookService = bookService;
+             this.firstProgrammaticApproach = firstProgrammaticApproach;
+             this.secondProgrammaticApproach = secondProgrammaticApproach;
+      }
 
     @GetMapping("/getAllBooks")
     public ResponseEntity<List<Book>> getAllBooks() {
@@ -32,7 +36,10 @@ public class BookController {
     @PostMapping("/createBook")
     public ResponseEntity<Book> addBook(@RequestBody Book book) {
         Book createBook = bookService.addBook(book);
+
+        secondProgrammaticApproach.updateUser();
         firstProgrammaticApproach.updateUser();
+
         return ResponseEntity.ok(createBook);
     }
 

@@ -256,6 +256,31 @@
                 return ResponseEntity.ok(createBook);
             }
 
+        2: Second approach you dont need to call getTransaction, commit or rollback ,Use the transactionTemplate
+                This approach will handle for us
+                create SecondProgrammaticApproach
+                SpringBootApplicationDemo/src/main/java/com/chisumo/SpringBootApplicationDemo/Service/SecondProgrammaticApproach.java
+
+            Code:
+                @Component
+                public class SecondProgrammaticApproach {
+                TransactionTemplate transactionTemplate;
+                
+                    public SecondProgrammaticApproach(TransactionTemplate transactionTemplate) {
+                        this.transactionTemplate = transactionTemplate;
+                    }
+                
+                    public void updateUser(){
+                        TransactionCallback<TransactionStatus> dbOperationTask = (TransactionStatus status)->{
+                            System.out.println("Performing database operation");
+                            return status;
+                        };
+                        transactionTemplate.execute(dbOperationTask);
+                    }
+                }
+
+
+
 
 # Transaction Propagation     
         1) REQUIRED
