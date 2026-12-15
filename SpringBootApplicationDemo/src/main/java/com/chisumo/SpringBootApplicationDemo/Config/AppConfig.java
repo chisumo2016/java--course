@@ -20,9 +20,10 @@ public class AppConfig {
         //JDBC connection
         @Bean
         DataSource dataSource(){
+
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
         dataSource.setDriverClassName("org.h2.Driver"); //com.mysql.cj.jdbc.Driver
-        dataSource.setUrl("jdbc:h2:mem:testdb");
+        dataSource.setUrl("jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1");
         dataSource.setUsername("sa");
         dataSource.setPassword("password");
         return dataSource;
@@ -38,10 +39,12 @@ public class AppConfig {
         return new TransactionTemplate(transactionManager);
     }
 
-    @Bean
-    public PlatformTransactionManager transactionManager(
-            EntityManagerFactory entityManagerFactory) {
 
-        return new JpaTransactionManager(entityManagerFactory);
-    }
 }
+
+//    @Bean
+//    public PlatformTransactionManager transactionManager(
+//            EntityManagerFactory entityManagerFactory) {
+//
+//        return new JpaTransactionManager(entityManagerFactory);
+//    }

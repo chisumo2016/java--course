@@ -206,9 +206,55 @@
                 }
 
          2) Programamatic
-                . Handle Transaction programmatically through code
+                . Handle Transaction programmatically through code .Dont use the code but write the code
                 . Flexible but diffucult to mantain
                 . Which case to use this > Very specific case 
+
+                example:
+
+                @Component
+                public class User{
+                    @Transactional
+                    public void updateUser(User user){
+                        //1.Update DB
+                        //2.external API Call (thrird party)
+                        //3.Update DB
+                    }
+                }
+        There two Approaches for Programmatic (Handle by ourself instead of spring)
+
+            1 
+                    
+                @Component
+                public class FirstProgrammaticApproach {
+                
+                    PlatformTransactionManager transactionManager;
+                
+                        public FirstProgrammaticApproach(PlatformTransactionManager transactionManager) {
+                            this.transactionManager = transactionManager;
+                }
+            
+                public void updateUser() {
+                    TransactionStatus status = transactionManager.getTransaction(null);
+            
+                    try {
+                        System.out.println("D Operation");
+                        transactionManager.commit(status);
+                    } catch (Exception e) {
+                        transactionManager.rollback(status);
+                    }
+            
+                }
+            }
+        use inside the BooksController
+             private final FirstProgrammaticApproach firstProgrammaticApproach;
+
+            PostMapping("/createBook")
+            public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                Book createBook = bookService.addBook(book);
+                firstProgrammaticApproach.updateUser();
+                return ResponseEntity.ok(createBook);
+            }
 
 
 # Transaction Propagation     
