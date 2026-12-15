@@ -1,4 +1,7 @@
 package com.chisumo.SpringBootApplicationDemo.Repository;
 
-public class BookRepository {
+import com.chisumo.SpringBootApplicationDemo.Entity.Book;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface BookRepository extends JpaRepository<Book, Integer> {
 }
