@@ -513,12 +513,191 @@
         BUT if you remove the @Transactional annotation from the controller, the transaction will not throw an exception.
        eg Monitoring you application , system heath check
 
-# ISOLATION LEVEL
+# TRANSACTION ISOLATION LEVEL
+
+    What is isoloation ?
+        You have multiple application running in parrell, ISOLATE
+                 Transaction A                                    Transaction B
+        T1        |  update Book set bookName                       |
+                  |  "HarryPotter" Where bookId = 1                 |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |Select *from Book where bookId = 1
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |                                                 |
+        T3        |                                                 |
+                  |                                                 |
+        
+        How these application will impact you data ? by using isolation level
+        it's Global concept and not for Spring 
+
+      WHY ISOLATION LEVEL ? They're solving some problems while running parrallel Transactions.
+      Like: Dirty Reads , non-Repeatable Read , Phantom Read can occur (Problems)
+
+        1: Dirty Reads :Two transcation will started for two API
+                  ransaction A                                    Transaction B (dirty Reads)
+        T1        |  update Book set bookName                       |
+                  |  "HarryPotter" Where bookId = 1                 |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |Select *from Book where bookId = 1
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |                                                 |
+        T3        |                                                 |
+                  |                                                 |
+
+         2: Non-Repeatable Read  (return on row)
+              Two queries executed by Transaction A and Transaction B are shown below:
+              If the same query is executed by both transactions, the results may differ.
+
+                   Transaction A                                    Transaction B 
+        T1        |  Select * from Book Where bookId = 1;           |
+                  |                                                 |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |Update Book Set bookName = "HarryPorte" Where bookId = 1
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |Select * from Book Where bookId = 1;             |
+        T3        |                                                 |
+                  |                                                 |
+         
+         3: Phantom Reads
+              Different data in chunk of book
+                EXAMPLE
+                bookId          bookName          price
+                1                Harry Porter      50
+                2                Jon Doe           39
+                3                Rose John         40
+                ---------------------------------------
+
+            
+
+                   Transaction A                                    Transaction B 
+        T1        |  Select * from Book Where price < 100;          |
+                  |        chunk of book                            |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |insert into Book values(5, "HarryPorte", 50);
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |Select * from Book Where price < 100;            |
+        T3        |                                                 |
+                  |                                                 |
+
+
         1) DEFAULT
-        2) READ_UCOMMITTED
+            
+        Example:
+            @Transactional(isolation = Isolation.DEFAULT)
+            public Book addBook(Book book) {
+                return bookRepository.save(book);
+            }
+
+            @Transactional(propagation = Propagation.REQUIRES_NEW ,isolation = Isolation.DEFAULT)
+            public Book addBook(Book book) {
+               return bookRepository.save(book);
+            }
+            MySQL will have its own isolation level . postgress
+           DEFAULT CAN ME ALL FOUR  (READ_UNCOMMITTED, READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE)
+            
+        2) READ_UNCOMMITTED
+                Used when you want to read uncommitted data
+                 Dirt reads , non-repeatable read and phantom can occur
+                 will not have locks
+
+        TRANSACTION WILL HAVE LOCKS
+
         2) READ_COMMITTED
+                 Dirty read can be prevented ; but non-repeatable read and phantom read can occur by using LOCKS
+                  Used in multiple application
+                
+          EXAMPLE
+                bookId          bookName          price
+                1                Harry Porter     50
+                ---------------------------------------
+            
+         TYPES OF LOCKS
+              Shared Locks(reading) - lock particular rows partially .Locks can be shared btn transactions
+                       Leave Immediately after reading
+
+                  Transaction A                                     Transaction B (dirty Reads)
+        T1        |  update Book set bookName                       |
+                  |  "HarryPotter" Where bookId = 1                 |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |Select *from Book where bookId = 1
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |                                                 |
+        T3        |                                                 |
+                  |                                                 |
+
+              Exclusive Locks (updating) - lock entire table
+                  But when it exclusive Lock while Update ,NO Read will happen
+
+                    
+                  Transaction A                                     Transaction B (dirty Reads)
+        T1        |  update Book set bookName                       |
+                  |  "HarryPotter" Where bookId = 1                 |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |Select *from Book where bookId = 1
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |                                                 |
+        T3        |                                                 |
+                  |                                                 |
+
+
         3) REPEATABLE_READ
+              Dirty Reads and Non-Repeatable Reads are prevented but Phantom Reads are still possible
+              It acqure Shared Locks for entire table/Transaction.Released at the end of transaction
+               It will return the same data
+              It will update the data once the sahred locks is finished.
+              No repeatable reads will be prevented.
+              Phatom reads will ocurr.
+
+                    EXAMPLE
+                bookId          bookName          price
+                1                Harry Porter     50
+                ---------------------------------------
+
+                    
+                   Transaction A                                    Transaction B 
+        T1        |  Select * from Book Where price < 100;          |
+                  |        chunk of book                            |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |insert into Book values(5, "HarryPorte", 50);
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |Select * from Book Where price < 100;            |
+        T3        |                                                 |
+                  |                                                 |
+
         4) SERIALIZABLE
+                This will solve all the problems.
+                Dirty Reads, Non-Repeatable Reads and Phantom Reads will be prevented.
+                Apply Lock On Range which satisfy the condition./clause
+                shared and exclusive lock
+                shared lock on read and exclusive lock on write
+                Less concurrency
+
+                  Transaction A                                      Transaction B 
+        T1        |  Select * from Book Where price < 100;          |
+                  |        chunk of book                            |
+            ----- |-------------------------------------------------|--------
+                  |                                                 |insert into Book values(5, "HarryPorte", 50);
+        T2        |                                                 |
+                  |                                                 |
+          --------|-------------------------------------------- ----|-----------
+                  |Select * from Book Where price < 100;            |
+        T3        |                                                 |
+                  |                                                 |
+
 
 # TRANSACTION TIMEOUTS
 
