@@ -53,6 +53,23 @@
                    return bookRepository.save(book);
                 }
 
+        2: @slf4j Annotation
+            Comes from lombok
+            You dont need this 
+                private static final Logger logger = LoggerFactory.getLogger(BookService.class);
+    
+            Instead of logger we use log
+                 @Transactional(propagation = Propagation.REQUIRES_NEW ,isolation = Isolation.DEFAULT)
+                public Book addBook(Book book) {
+                    log.info("Book added successfully DB");
+                    log.error("Book added successfully DB");
+                    log.warn("Book added successfully DB");
+                    log.debug("Book added successfully DB");
+                    log.trace("Book added successfully DB");
+                   return bookRepository.save(book);
+                }
+
+       
         
 # Logging Levels
      Level 
@@ -67,3 +84,19 @@
        
 
 # Enable logging using SLF4J annotations
+     You can define with  application.properties
+        
+            # LOGGING , debug, info, warn, error
+                 logging.level.root=INFO
+
+            @Transactional(propagation = Propagation.REQUIRES_NEW ,isolation = Isolation.DEFAULT)
+                public Book addBook(Book book) {
+                    log.info("Book added successfully DB");
+                    log.error("Book added successfully DB");
+                    log.warn("Book added successfully DB");
+                    log.debug("Book added successfully DB");
+                    log.trace("Book added successfully DB");
+                   return bookRepository.save(book);
+                }
+
+            logging.level.com.chisumo.SpringBootApplicationDemo.Service=trace
