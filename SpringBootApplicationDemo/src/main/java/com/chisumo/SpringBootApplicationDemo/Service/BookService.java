@@ -1,7 +1,10 @@
 package com.chisumo.SpringBootApplicationDemo.Service;
 
+import com.chisumo.SpringBootApplicationDemo.Controller.BookController;
 import com.chisumo.SpringBootApplicationDemo.Entity.Book;
 import com.chisumo.SpringBootApplicationDemo.Repository.BookRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -18,11 +21,18 @@ public class BookService {
     @Autowired
     BookRepository bookRepository;
 
+    private static final Logger logger = LoggerFactory.getLogger(BookService.class);
+
 
     //@Transactional(transactionManager = "transactionManager")
 
     @Transactional(propagation = Propagation.REQUIRES_NEW ,isolation = Isolation.DEFAULT)
     public Book addBook(Book book) {
+        logger.info("Book added successfully DB");
+        logger.error("Book added successfully DB");
+        logger.warn("Book added successfully DB");
+        logger.debug("Book added successfully DB");
+        logger.trace("Book added successfully DB");
        return bookRepository.save(book);
     }
 

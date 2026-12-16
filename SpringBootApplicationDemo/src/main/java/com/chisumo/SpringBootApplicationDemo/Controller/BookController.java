@@ -5,11 +5,14 @@ import com.chisumo.SpringBootApplicationDemo.Service.BookService;
 import com.chisumo.SpringBootApplicationDemo.Service.FirstProgrammaticApproach;
 import com.chisumo.SpringBootApplicationDemo.Service.SecondProgrammaticApproach;
 import jakarta.transaction.Transactional;
+
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/api/v1/books")
@@ -20,6 +23,8 @@ public class BookController {
       private final FirstProgrammaticApproach firstProgrammaticApproach;
 
       private final SecondProgrammaticApproach secondProgrammaticApproach;
+
+
 
       @Autowired
         public BookController(BookService bookService , FirstProgrammaticApproach firstProgrammaticApproach, SecondProgrammaticApproach secondProgrammaticApproach) {
