@@ -4,6 +4,7 @@ import com.chisumo.SpringBootApplicationDemo.Entity.Book;
 import com.chisumo.SpringBootApplicationDemo.Service.BookService;
 import com.chisumo.SpringBootApplicationDemo.Service.FirstProgrammaticApproach;
 import com.chisumo.SpringBootApplicationDemo.Service.SecondProgrammaticApproach;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,6 +34,7 @@ public class BookController {
         return ResponseEntity.ok(books);
     }
 
+    @Transactional
     @PostMapping("/createBook")
     public ResponseEntity<Book> addBook(@RequestBody Book book) {
         Book createBook = bookService.addBook(book);

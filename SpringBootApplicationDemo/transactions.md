@@ -337,6 +337,41 @@
 
         Mark: @Transactional(propagation = Propagation.REQUIRED)
 
+## 2 ) REQUIRES_NEW
+        Mark: @Transactional(propagation = Propagation.REQUIRES_NEW)
+        Is used to isolate another transaction. eg logging , auditing , 
+        To perform independent operation eg Sending notifications, which isolated from existing transaction.
+        Retry new mechanism 
+        Will suspend the existing transaction from calling method,it will start new transaction.
+
+
+            Example
+                @Transactional
+                @PostMapping("/createBook")
+                public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                    Book createBook = bookService.addBook(book);
+            
+                    secondProgrammaticApproach.updateUser();
+                    firstProgrammaticApproach.updateUser();
+            
+                    return ResponseEntity.ok(createBook);
+                }
+
+            @Transactional(propagation = Propagation.REQUIRES_NEW)
+            public Book addBook(Book book) {
+               return bookRepository.save(book);
+            }
+
+
+        Test: Use the application in DEBUG MODE
+              Try to ponst on /createBook on service and controller
+               Via Postman create a new book
+                On IntelliJ go to evaluate expression
+                    TransactionAspectSupport.currentTransactionStatus()
+
+       It will start new transaction
+
+
 # ISOLATION LEVEL
         1) DEFAULT
         2) READ_UCOMMITTED
