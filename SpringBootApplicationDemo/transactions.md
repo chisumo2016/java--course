@@ -411,7 +411,7 @@
         it USED for partial rollback.
 
 
-            xample
+            example
                 BookService
                  @Transactional(propagation = Propagation.NESTED)
                 public Book addBook(Book book) {
@@ -430,6 +430,36 @@
                     return ResponseEntity.ok(createBook);
                 }
 
+## 4) SUPPORTS
+        will support the Transaction if the calling method have a transaction .
+         If we dont have the Transaction in calling method , we will not have.
+
+            Example
+                BookService
+                 @Transactional(propagation = Propagation.SUPPORTS)
+                public Book addBook(Book book) {
+                   return bookRepository.save(book);
+                }
+
+                BookController class
+                @Transactional
+                @PostMapping("/createBook")
+                public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                    Book createBook = bookService.addBook(book);
+            
+                    secondProgrammaticApproach.updateUser();
+                    firstProgrammaticApproach.updateUser();
+            
+                    return ResponseEntity.ok(createBook);
+                }
+
+            Test: Use the application in DEBUG MODE
+              Try to ponst on /createBook on service and controller
+               Via Postman create a new book
+                On IntelliJ go to evaluate expression
+                    TransactionAspectSupport.currentTransactionStatus()
+
+        
 
 
 
