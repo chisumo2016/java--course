@@ -371,6 +371,46 @@
 
        It will start new transaction
 
+## 3) MANDATORY
+        They should be existing transaction in the calling Method. 
+        it will throw exception if the calling method doesnt have Transaction.
+        No new transaction will be enfrced 
+        
+        Example
+                BookService
+                 @Transactional(propagation = Propagation.MANDATORY)
+                public Book addBook(Book book) {
+                   return bookRepository.save(book);
+                }
+
+                BookController class
+                @Transactional
+                @PostMapping("/createBook")
+                public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                    Book createBook = bookService.addBook(book);
+            
+                    secondProgrammaticApproach.updateUser();
+                    firstProgrammaticApproach.updateUser();
+            
+                    return ResponseEntity.ok(createBook);
+                }
+
+            Test: Use the application in DEBUG MODE
+              Try to ponst on /createBook on service and controller
+               Via Postman create a new book
+                On IntelliJ go to evaluate expression
+                    TransactionAspectSupport.currentTransactionStatus()
+
+         IF YOU DONT PROVIDE ,WILL THROW EXCEPTION.SHOULD BE EXISTING TRANSACTION
+
+
+
+
+
+
+
+
+
 
 # ISOLATION LEVEL
         1) DEFAULT
