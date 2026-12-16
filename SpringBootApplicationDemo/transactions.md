@@ -282,7 +282,7 @@
 
 
 
-# Transaction Propagation     
+# Spring Transaction Propagation  (propagated to another method)   
         1) REQUIRED
         2) SUPPORTS
         3) MANDATORY
@@ -290,6 +290,52 @@
         5) NOT_SUPPORTED
         6) NEVER
         7) NESTED
+
+     Transaction Propagation refers to how transactions behave when a method annotated with @Transactional is called 
+     within another method that may or may not have an active transaction .
+
+        Example
+            On the same application.
+            @Transactional
+            Method 1------------------------> Method 2
+        Will be handled inside the propagation , dependent on the use case ,Task will done.
+
+##   1) REQUIRED : By default, if you dont specify the propagation type , it will be REQUIRED.
+
+     eg BookService class
+  
+         @Transactional
+         public Book addBook(Book book) {
+           return bookRepository.save(book);
+        }
+
+        or 
+        @Transactional(propagation = Propagation.REQUIRED)
+            public Book addBook(Book book) {
+               return bookRepository.save(book);
+            }
+
+        It means it require a Transaction . SO whose is call is calling this method will be responsible for creating a transaction.
+        Is BookController class .Controller doesnt need to create a transaction.
+
+      
+         @PostMapping("/createBook")
+            public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                Book createBook = bookService.addBook(book);
+        
+                secondProgrammaticApproach.updateUser();
+                firstProgrammaticApproach.updateUser();
+        
+                return ResponseEntity.ok(createBook);
+            }
+
+        Test: Use the application in DEBUG MODE
+              Try to ponst on /createBook on service and controller
+               Via Postman create a new book
+                On IntelliJ go to evaluate expression
+                    TransactionAspectSupport.currentTransactionStatus()
+
+        Mark: @Transactional(propagation = Propagation.REQUIRED)
 
 # ISOLATION LEVEL
         1) DEFAULT
