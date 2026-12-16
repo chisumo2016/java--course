@@ -482,7 +482,36 @@
 
         If you dont provide , it not return null
 
+## 4) NEVER
+        This particular transaction will never be started. It will be suspended if the calling method has the Transaction annotation.
+                Example:
+                    @Transactional(propagation = Propagation.NOT_SUPPORTED)
+                    public Book addBook(Book book) {
+                       return bookRepository.save(book);
+                    }
 
+        It will throw an exception if the calling method has the Transaction annotation.
+
+            @Transactional
+            @PostMapping("/createBook")
+            public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                Book createBook = bookService.addBook(book);
+        
+                secondProgrammaticApproach.updateUser();
+                firstProgrammaticApproach.updateUser();
+        
+                return ResponseEntity.ok(createBook);
+            }
+
+            Test: Use the application in DEBUG MODE
+              Try to ponst on /createBook on service and controller
+               Via Postman create a new book
+                On IntelliJ go to evaluate expression
+                    TransactionAspectSupport.currentTransactionStatus()
+
+
+        BUT if you remove the @Transactional annotation from the controller, the transaction will not throw an exception.
+       eg Monitoring you application , system heath check
 
 # ISOLATION LEVEL
         1) DEFAULT
