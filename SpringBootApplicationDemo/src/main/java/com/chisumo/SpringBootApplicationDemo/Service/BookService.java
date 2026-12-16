@@ -21,7 +21,7 @@ public class BookService {
 
     //@Transactional(transactionManager = "transactionManager")
 
-    @Transactional(propagation = Propagation.MANDATORY)
+    @Transactional(propagation = Propagation.NESTED)
     public Book addBook(Book book) {
        return bookRepository.save(book);
     }

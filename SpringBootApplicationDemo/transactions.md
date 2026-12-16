@@ -403,7 +403,32 @@
 
          IF YOU DONT PROVIDE ,WILL THROW EXCEPTION.SHOULD BE EXISTING TRANSACTION
 
+## 4) NESTED
+        it will run in the nested way .
+        If the calling method doesnt have transaction this will start new transaction .It will behave like 
+        REQUIRED
+        it will create a SAVE POINT
+        it USED for partial rollback.
 
+
+            xample
+                BookService
+                 @Transactional(propagation = Propagation.NESTED)
+                public Book addBook(Book book) {
+                   return bookRepository.save(book);
+                }
+
+                BookController class
+                @Transactional
+                @PostMapping("/createBook")
+                public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                    Book createBook = bookService.addBook(book);
+            
+                    secondProgrammaticApproach.updateUser();
+                    firstProgrammaticApproach.updateUser();
+            
+                    return ResponseEntity.ok(createBook);
+                }
 
 
 
