@@ -459,11 +459,28 @@
                 On IntelliJ go to evaluate expression
                     TransactionAspectSupport.currentTransactionStatus()
 
+
+## 4) NOT_SUPPORTED
+        if the calling method has the Transaction , the Service class will suspended.
+        Then the transaction will be resumed again . eg for third party 
+            
+            @Transactional(propagation = Propagation.NOT_SUPPORTED)
+                public Book addBook(Book book) {
+                   return bookRepository.save(book);
+                }
+
+            @Transactional
+            @PostMapping("/createBook")
+            public ResponseEntity<Book> addBook(@RequestBody Book book) {
+                Book createBook = bookService.addBook(book);
         
+                secondProgrammaticApproach.updateUser();
+                firstProgrammaticApproach.updateUser();
+        
+                return ResponseEntity.ok(createBook);
+            }
 
-
-
-
+        If you dont provide , it not return null
 
 
 
