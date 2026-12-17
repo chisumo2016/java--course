@@ -39,6 +39,26 @@
 
 # Implementing a Custom Filter
     - create Filters PACKAGE
+        Component
+public class LoggingFilter implements Filter {
 
+    @Override
+            public void doFilter(
+                    ServletRequest servletRequest,
+                    ServletResponse servletResponse,
+                    FilterChain filterChain) throws IOException, ServletException {
+                    //convert servletRequest to HttpServletRequest
+                HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
+        
+                System.out.println("Request URL: " + httpServletRequest.getRequestURI());
+        
+                filterChain.doFilter(servletRequest, servletResponse);
+            }
+        }
+
+     Run the application
+       Output: Request URL: /weather
     
 # Glimpse of Spring security filters
+    https://github.com/spring-projects/spring-security/blob/main/web/src/main/java/org/springframework/security/web/authentication/www/BasicAuthenticationFilter.java
+    https://github.com/spring-projects/spring-framework/blob/main/spring-web/src/main/java/org/springframework/web/filter/OncePerRequestFilter.java
