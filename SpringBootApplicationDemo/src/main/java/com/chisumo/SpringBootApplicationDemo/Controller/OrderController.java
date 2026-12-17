@@ -1,18 +1,22 @@
 package com.chisumo.SpringBootApplicationDemo.Controller;
 
+import com.chisumo.SpringBootApplicationDemo.Dto.OrderRequest;
 import com.chisumo.SpringBootApplicationDemo.Entity.ErrorResponse;
+
+import com.chisumo.SpringBootApplicationDemo.Entity.OrderClass;
 import com.chisumo.SpringBootApplicationDemo.Exception.ProductNotFoundException;
+import com.chisumo.SpringBootApplicationDemo.Service.OrderClassService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestController
 public class OrderController {
+
+    private OrderClassService orderClassService;
 
     @GetMapping("/getOrderByUd/{id}")
     public ResponseEntity<?> getOrder(@PathVariable Integer orderId) {
@@ -27,4 +31,19 @@ public class OrderController {
 
         return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
     }
+    @PostMapping("/createOrder")
+    public ResponseEntity<OrderClass> createOrder(@RequestBody OrderRequest orderRequest) {
+        OrderClass orderClass = orderClassService.createOrder(orderRequest);
+        return new ResponseEntity<>(orderClass, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/getAllOrders")
+    public ResponseEntity<List<OrderClass>> getAllOrders() {
+        List<OrderClass> orders = orderClassService.getAllOrders();
+        return new ResponseEntity<>(orders, HttpStatus.OK);
+    }
+
+
+
+
 }
