@@ -130,3 +130,78 @@
                         });
                         System.out.println("Processes {} pending orders." + orders.size());
                     }
+
+#  Dynamic Scheduling
+        . What and why Dynamic Scheduling?
+        . ThreadPoolTaskScheduler
+        . How to implement Dynamic Scheduling?
+
+# What and why Dynamic Scheduling?
+     Example (Every 5s order is processed)
+                Reschedulled in 1min
+            
+                         (Chrimas)
+                        Application (Ecommerce) - Production
+
+       
+       Orders ----------->Process Order Scheduler(processPendingOrders())
+
+       We need dynamic >
+                                 (Chrimas)
+                        Application (Ecommerce) - Production -----------DataBase
+
+            Orders ----------->Process Order Scheduler(processPendingOrders())
+      We will detach and put inside the database 
+            When order is increase i wlll incereas the process order .
+
+      VERY IMPORTANT
+
+#  ThreadPoolTaskScheduler
+        - Run  multiple  task in parallel
+
+            CREATE the following classes
+            ScheduleConfig
+            ScheduleConfigRepository
+            DynamicSchedulerService
+            OrderScheduler
+            
+
+        ThreadPoolTaskScheduler - will help us to run multiple tasks in parallel.
+
+# Implementing Dynamic Scheduling
+            @Service
+            public class DynamicSchedulerService {
+        
+            @Autowired
+            private ScheduleConfigRepository scheduleConfigRepository;
+        
+            @Autowired
+            private OrderScheduler orderScheduler;
+        
+            private final ThreadPoolTaskScheduler taskScheduler = new ThreadPoolTaskScheduler();
+            private ScheduledFuture<?> scheduledTask;
+        
+            public DynamicSchedulerService() {
+                taskScheduler.initialize();
+            }
+        
+            //Save in db
+            public void updateCronExpression(String taskName, String newCron) {
+                ScheduleConfig config = scheduleConfigRepository.findByTaskName(taskName)
+                        .orElse(new ScheduleConfig());
+                config.setTaskName(taskName);
+                config.setCronExpression(newCron);
+                scheduleConfigRepository.save(config);
+        
+                restartScheduledTask(newCron);
+            }
+        
+            private void restartScheduledTask(String cronExpression) {
+                if (scheduledTask != null) {
+                    scheduledTask.cancel(false);
+                }
+        
+        
+                scheduledTask = taskScheduler.schedule(orderScheduler::processPendingOrders, new CronTrigger(cronExpression));
+                }
+            }
