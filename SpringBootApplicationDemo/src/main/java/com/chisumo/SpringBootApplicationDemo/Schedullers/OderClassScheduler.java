@@ -14,7 +14,7 @@ public class OderClassScheduler{
     @Autowired
     OrderClassRepository orderClassRepository;
 
-    @Scheduled(fixedRate = 5000) //5s
+    @Scheduled(initialDelay = 10000, fixedDelay = 5000) //5s
     public void processPendingOrders(){
         System.out.println("Processing pending orders.");
 

@@ -41,5 +41,64 @@
      We enable all configurations related to scheduling in the application.
 
 # Use of @EnableScheduling 
+    1: FIXED RATE
+            @Service
+            public class OderClassScheduler{
+        
+            @Autowired
+            OrderClassRepository orderClassRepository;
+        
+            @Scheduled(fixedRate = 5000) //5s
+            public void processPendingOrders(){
+                System.out.println("Processing pending orders.");
+        
+                List<OrderClass> orders = orderClassRepository.findByStatus("PENDING");
+        
+                orders.forEach(order -> {
+                    order.setStatus("COMPLETED");
+                    System.out.println(order.getCustomerEmail());
+                    orderClassRepository.save(order);
+                });
+                System.out.println("Processes {} pending orders." + orders.size());
+                }
+            }
 
-      
+
+            | Execute
+            |----fixedRate(4s)-->|--------->overlap (Big problem)
+            |                    |
+            |                    |Execute
+
+    2: FIXED DELAY
+        Execute ------fixedDelay------>|Execute--------fixedDelay-------->Execute (No overlap)
+        Triggered      (5s)
+
+            @Scheduled(fixedDelay = 5000) //5s
+            public void processPendingOrders(){
+                System.out.println("Processing pending orders.");
+        
+                List<OrderClass> orders = orderClassRepository.findByStatus("PENDING");
+        
+                orders.forEach(order -> {
+                    order.setStatus("COMPLETED");
+                    System.out.println(order.getCustomerEmail());
+                    orderClassRepository.save(order);
+                });
+                System.out.println("Processes {} pending orders." + orders.size());
+            }
+
+    3: Initial Delay
+
+      @Scheduled(initialDelay = 10000, fixedDelay = 5000) //5s
+        public void processPendingOrders(){
+            System.out.println("Processing pending orders.");
+    
+            List<OrderClass> orders = orderClassRepository.findByStatus("PENDING");
+    
+            orders.forEach(order -> {
+                order.setStatus("COMPLETED");
+                System.out.println(order.getCustomerEmail());
+                orderClassRepository.save(order);
+            });
+            System.out.println("Processes {} pending orders." + orders.size());
+        }
