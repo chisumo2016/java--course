@@ -91,3 +91,21 @@
 # Annotations Used In Caching
     @CachePut - Update data in cache and database as well.Weather as well
         @Cacheable(value = "weather", key = "#city")
+
+    @CacheEvict: 
+
+            @DeleteMapping("/{city}")
+            public String deleteWeather(@PathVariable String city) {
+                weatherService.deleteWeather(city);
+                return "Weather data for " + city + " has been deleted and cache evicted.";
+            }
+    @CacheEvict(value = "weather", key = "#city")
+
+        @Transactional
+        @CacheEvict(value = "weather",key = "#city")
+        public void deleteWeather(String city) {
+            System.out.println("Removing weather data for city: " + city);
+            weatherRepository.deleteByCity(city);
+        }
+
+        Delete weather data for a city and evict the cache and database
