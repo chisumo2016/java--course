@@ -7,18 +7,26 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@RestController
+@RequestMapping("/weather")
 public class WeatherController {
-    @Autowired
-    private WeatherService weatherService;
 
-    @Autowired
-    private WeatherRepository weatherRepository;
-    @Autowired
+    private  final WeatherService weatherService;
+
+
+    private final WeatherRepository weatherRepository;
+
+    public WeatherController(
+            WeatherService weatherService,
+            WeatherRepository weatherRepository) {
+
+        this.weatherService = weatherService;
+        this.weatherRepository = weatherRepository;
+    }
+    //@Autowired
    // CacheInspectionService cacheInspectionService;
 
     @GetMapping
-
     public String getWeather(@RequestParam String city) {
         String weatherByCity = weatherService.getWeatherByCity(city);
         return weatherByCity;

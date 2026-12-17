@@ -38,6 +38,7 @@
                                                                            Application
 
 # Implementing a Custom Filter
+    - create Filters PACKAGE
 
     
 # Glimpse of Spring security filters
