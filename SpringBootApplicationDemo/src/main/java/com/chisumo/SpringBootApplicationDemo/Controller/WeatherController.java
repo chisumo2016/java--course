@@ -5,6 +5,7 @@ import com.chisumo.SpringBootApplicationDemo.Repository.WeatherRepository;
 import com.chisumo.SpringBootApplicationDemo.Service.CacheInspectionService;
 import com.chisumo.SpringBootApplicationDemo.Service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -45,7 +46,7 @@ public class WeatherController {
         return weatherRepository.findAll();
     }
 
-    @PostMapping("/{city}")
+    @PutMapping("/{city}")
     public String updateWeather(@PathVariable String city, @RequestParam String weatherUpdate) {
         return weatherService.updateWeather(city, weatherUpdate);
     }
@@ -55,6 +56,7 @@ public class WeatherController {
         weatherService.deleteWeather(city);
         return "Weather data for " + city + " has been deleted and cache evicted.";
     }
+
     @GetMapping("/health")
     public String getHealth() {
         return "Healthy";
@@ -64,4 +66,6 @@ public class WeatherController {
     public void getCacheContents() {
         cacheInspectionService.printCacheContents("weather Cache");
     }
+
+
 }

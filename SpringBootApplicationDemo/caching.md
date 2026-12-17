@@ -71,4 +71,23 @@
         If you update no1, it will update in cache and database and in other nodes (Problem solved)
         read data consistency
 
+                @EnableCaching
+                public class AppConfig {
+                    @Bean
+                    public CacheManager cacheManager() {
+                        return new ConcurrentMapCacheManager("weather");
+                    }
+                }
+
+        @Cacheable(value = "weather", key = "#city")
+        WeatherService class
+            @Cacheable(value = "weather", key = "#city")
+            public String getWeatherByCity(String city) {
+                System.out.println("Fetching data from DB for city: " + city);
+                Optional<Weather> weather = weatherRepository.findByCity(city);
+                return weather.map(Weather::getForecast).orElse("Weather data not available");
+            }
+
 # Annotations Used In Caching
+    @CachePut - Update data in cache and database as well.Weather as well
+        @Cacheable(value = "weather", key = "#city")
