@@ -3,6 +3,7 @@ package com.chisumo.SpringBootApplicationDemo;
 import com.chisumo.SpringBootApplicationDemo.Service.DeprecatedUtilityService;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.FilterType;
@@ -18,6 +19,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 //		)
 //)
 @EnableTransactionManagement
+//@EnableCaching
 public class SpringBootApplicationDemoApplication {
 
 	public static void main(String[] args) {

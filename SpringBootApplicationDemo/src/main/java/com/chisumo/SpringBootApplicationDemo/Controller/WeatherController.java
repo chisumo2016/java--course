@@ -2,6 +2,7 @@ package com.chisumo.SpringBootApplicationDemo.Controller;
 
 import com.chisumo.SpringBootApplicationDemo.Entity.Weather;
 import com.chisumo.SpringBootApplicationDemo.Repository.WeatherRepository;
+import com.chisumo.SpringBootApplicationDemo.Service.CacheInspectionService;
 import com.chisumo.SpringBootApplicationDemo.Service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,9 @@ public class WeatherController {
 
     private final WeatherRepository weatherRepository;
 
+    @Autowired
+    CacheInspectionService cacheInspectionService;
+
     public WeatherController(
             WeatherService weatherService,
             WeatherRepository weatherRepository) {
@@ -23,8 +27,7 @@ public class WeatherController {
         this.weatherService = weatherService;
         this.weatherRepository = weatherRepository;
     }
-    //@Autowired
-   // CacheInspectionService cacheInspectionService;
+
 
     @GetMapping
     public String getWeather(@RequestParam String city) {
@@ -55,5 +58,10 @@ public class WeatherController {
     @GetMapping("/health")
     public String getHealth() {
         return "Healthy";
+    }
+
+    @GetMapping("/cacheData")
+    public void getCacheContents() {
+        cacheInspectionService.printCacheContents("weather Cache");
     }
 }

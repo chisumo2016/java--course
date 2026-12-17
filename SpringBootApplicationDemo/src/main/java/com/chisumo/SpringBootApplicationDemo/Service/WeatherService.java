@@ -25,6 +25,7 @@ public class WeatherService {
         Optional<Weather> weather = weatherRepository.findByCity(city);
         return weather.map(Weather::getForecast).orElse("Weather data not available");
     }
+
     @CachePut(value = "weather",key = "#city")
     public String updateWeather(String city, String updatedWeather) {
         weatherRepository.findByCity(city).ifPresent(weather -> {
