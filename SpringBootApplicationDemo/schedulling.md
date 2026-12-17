@@ -102,3 +102,31 @@
             });
             System.out.println("Processes {} pending orders." + orders.size());
         }
+
+# Cron Expressions
+         @Scheduled(cron = "* * * * * *")
+
+        *--------second (0 -59)
+        *-----------minute (0 -59)
+        *--------------hour (0 - 23)
+        *------------------day of month (1-31)
+        *---------------------------month (1-12)
+        *-------------------------------day of week (1-7) (Sunday=0 or 7)
+
+       Run the Job
+        https://cronmaker.dev/?utm_source=chatgpt.com
+
+        example
+                 @Scheduled(cron = "0 0/5 * * * ?") //5s
+                    public void processPendingOrders(){
+                        System.out.println("Processing pending orders.");
+                
+                        List<OrderClass> orders = orderClassRepository.findByStatus("PENDING");
+                
+                        orders.forEach(order -> {
+                            order.setStatus("COMPLETED");
+                            System.out.println(order.getCustomerEmail());
+                            orderClassRepository.save(order);
+                        });
+                        System.out.println("Processes {} pending orders." + orders.size());
+                    }
