@@ -36,4 +36,10 @@
        Stock Updates                        Fetch stock prices from API every hour
        System Health Check                  Log System status every minute
 
+#  Enabling Scheduling in Spring Boot
+    To add @EnableScheduling annotation to the main application class .
+     We enable all configurations related to scheduling in the application.
+
+# Use of @EnableScheduling 
+
       

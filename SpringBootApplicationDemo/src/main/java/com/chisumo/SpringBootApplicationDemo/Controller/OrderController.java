@@ -6,6 +6,7 @@ import com.chisumo.SpringBootApplicationDemo.Entity.ErrorResponse;
 import com.chisumo.SpringBootApplicationDemo.Entity.OrderClass;
 import com.chisumo.SpringBootApplicationDemo.Exception.ProductNotFoundException;
 import com.chisumo.SpringBootApplicationDemo.Service.OrderClassService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,8 +15,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
+@RequestMapping("/orders")
 public class OrderController {
 
+    @Autowired
     private OrderClassService orderClassService;
 
     @GetMapping("/getOrderByUd/{id}")
@@ -31,7 +34,7 @@ public class OrderController {
 
         return new ResponseEntity<>(productNotFound, HttpStatus.NOT_FOUND);
     }
-    @PostMapping("/createOrder")
+    @PostMapping("/create")
     public ResponseEntity<OrderClass> createOrder(@RequestBody OrderRequest orderRequest) {
         OrderClass orderClass = orderClassService.createOrder(orderRequest);
         return new ResponseEntity<>(orderClass, HttpStatus.CREATED);
