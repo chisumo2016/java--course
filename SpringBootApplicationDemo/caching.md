@@ -109,3 +109,5 @@
         }
 
         Delete weather data for a city and evict the cache and database
+
+    NOTE ALL THE CACHE WAS IN MEMORY -TO AVOID THIS WE USE REDIS
